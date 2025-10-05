@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/ia.css' %}">
+</head>
+<body>
+        <div class="container">
+             <a href="{% url 'acceuil2' %}"> <button type="submit">Acceuil</button></a>
+        <!-- Section IA de Recommandation -->
+        <div class="section">
+            <div class="section-header">
+                <div class="icon-container">
+                    <div class="icon ai-icon">🤖</div>
+                    <div class="notification-badge">3</div>
+                </div>
+                <div>
+                    <h2 class="section-title">IA Recommandation Produits</h2>
+                    <p class="section-subtitle">Assistant intelligent pour recommandations personnalisées</p>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-number">87%</div>
+                    <div class="stat-label">Précision</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1,234</div>
+                    <div class="stat-label">Recommandations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.8/5</div>
+                    <div class="stat-label">Satisfaction</div>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="chat-container">
+                    <div class="chat-messages" id="ai-messages">
+                        <div class="message ai-message">
+                            <strong>IA Assistant:</strong> Bonjour ! Je suis votre assistant IA pour les recommandations de produits. Comment puis-je vous aider aujourd'hui ?
+                        </div>
+                        <div class="message user-message">
+                            <strong>Vous:</strong> Je cherche un smartphone pour la photographie
+                        </div>
+                        <div class="message ai-message">
+                            <strong>IA Assistant:</strong> Excellente question ! Basé sur vos préférences photographiques, je recommande le iPhone 15 Pro Max ou le Google Pixel 8 Pro. Tous deux excellent en photographie computationnelle. Quel est votre budget approximatif ?
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" placeholder="Tapez votre message ici..." id="ai-input">
+                        <button class="send-btn" onclick="sendAIMessage()">Envoyer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Promotions Reçues -->
+        <div class="section">
+            <div class="section-header">
+                <div class="icon-container">
+                    <div class="icon promo-icon">📨</div>
+                    <div class="notification-badge pulse">5</div>
+                </div>
+                <div>
+                    <h2 class="section-title">Promotions Reçues</h2>
+                    <p class="section-subtitle">Historique de vos offres personnalisées reçues</p>
+                </div>
+            </div>
+
+            <div class="content-area">
+                <div class="promo-received new-promo">
+                    <div class="promo-header">
+                        <div class="promo-date">Aujourd'hui 14:32</div>
+                        <div class="promo-status new">NOUVEAU</div>
+                    </div>
+                    <div class="promo-title">📱 iPhone 15 Pro - Offre Flash</div>
+                    <div class="promo-description">Suite à votre recherche de smartphone photo, voici une offre exclusive !</div>
+                    <div class="promo-discount">-300€ + AirPods offerts</div>
+                    <div class="promo-actions">
+                        <button class="btn-accept">Profiter</button>
+                        <button class="btn-dismiss">Ignorer</button>
+                    </div>
+                </div>
+
+                <div class="promo-received">
+                    <div class="promo-header">
+                        <div class="promo-date">Hier 09:15</div>
+                        <div class="promo-status read">LU</div>
+                    </div>
+                    <div class="promo-title">💻 MacBook Air M3 - Promo Étudiants</div>
+                    <div class="promo-description">Offre spéciale rentrée avec accessoires inclus</div>
+                    <div class="promo-discount">-200€ + Pack Office gratuit</div>
+                    <div class="promo-actions">
+                        <button class="btn-accept">Voir l'offre</button>
+                        <button class="btn-dismiss">Archiver</button>
+                    </div>
+                </div>
+
+                <div class="promo-received expired">
+                    <div class="promo-header">
+                        <div class="promo-date">25 Juillet 16:45</div>
+                        <div class="promo-status expired">EXPIRÉ</div>
+                    </div>
+                    <div class="promo-title">🎧 Sony WH-1000XM5 - Week-end Promo</div>
+                    <div class="promo-description">Casque à réduction de bruit premium en promotion limitée</div>
+                    <div class="promo-discount">-25% seulement ce week-end</div>
+                    <div class="promo-actions">
+                        <button class="btn-expired" disabled>Offre expirée</button>
+                    </div>
+                </div>
+
+                <div class="promo-received used">
+                    <div class="promo-header">
+                        <div class="promo-date">23 Juillet 11:20</div>
+                        <div class="promo-status used">UTILISÉ</div>
+                    </div>
+                    <div class="promo-title">📷 Canon EOS R6 Mark II - Promo Photo</div>
+                    <div class="promo-description">Offre exclusive sur l'appareil photo hybride professionnel</div>
+                    <div class="promo-discount">-400€ + Objectif 50mm offert</div>
+                    <div class="promo-actions">
+                        <button class="btn-used" disabled>✓ Commande passée</button>
+                    </div>
+                </div>
+
+                <div class="promo-received">
+                    <div class="promo-header">
+                        <div class="promo-date">22 Juillet 13:10</div>
+                        <div class="promo-status read">LU</div>
+                    </div>
+                    <div class="promo-title">🏠 Philips Hue - Pack Démarrage</div>
+                    <div class="promo-description">Éclairage connecté intelligent pour votre maison</div>
+                    <div class="promo-discount">-30% sur le pack de 3 ampoules</div>
+                    <div class="promo-actions">
+                        <button class="btn-accept">Ajouter au panier</button>
+                        <button class="btn-dismiss">Plus tard</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function sendAIMessage() {
+            const input = document.getElementById('ai-input');
+            const messagesContainer = document.getElementById('ai-messages');
+            
+            if (input.value.trim() === '') return;
+            
+            // Ajouter le message utilisateur
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user-message';
+            userMessage.innerHTML = <strong>Vous:</strong> ${input.value};
+            messagesContainer.appendChild(userMessage);
+            
+            // Simuler une réponse de l'IA après un délai
+            setTimeout(() => {
+                const aiMessage = document.createElement('div');
+                aiMessage.className = 'message ai-message';
+                
+                const responses = [
+                    "Excellente question ! Laissez-moi analyser vos besoins et vous proposer les meilleures options disponibles.",
+                    "Basé sur votre profil et vos préférences, voici mes recommandations personnalisées pour vous.",
+                    "Je comprends vos critères. Voici une sélection de produits qui correspondent parfaitement à vos attentes.",
+                    "Merci pour ces précisions ! Cela m'aide à affiner mes recommandations pour vous offrir le meilleur choix.",
+                ];
+                
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                aiMessage.innerHTML = <strong>IA Assistant:</strong> ${randomResponse};
+                messagesContainer.appendChild(aiMessage);
+                
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }, 1500);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Permettre l'envoi avec la touche Entrée
+        document.getElementById('ai-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendAIMessage();
+            }
+        });
+
+        // Animation des promotions reçues
+        document.querySelectorAll('.promo-received').forEach(promo => {
+            promo.addEventListener('click', function() {
+                // Marquer comme lu si nouveau
+                if (this.classList.contains('new-promo')) {
+                    const status = this.querySelector('.promo-status');
+                    status.textContent = 'LU';
+                    status.className = 'promo-status read';
+                    this.classList.remove('new-promo');
+                }
+            });
+        });
+
+        // Gestion des boutons d'action
+        document.querySelectorAll('.btn-accept').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const promoCard = this.closest('.promo-received');
+                const promoTitle = promoCard.querySelector('.promo-title').textContent;
+                
+                // Animation de succès
+                this.style.background = '#28a745';
+                this.textContent = '✓ Ajouté !';
+                
+                setTimeout(() => {
+                    alert(Offre "${promoTitle}" ajoutée avec succès !);
+                }, 500);
+            });
+        });
+
+        document.querySelectorAll('.btn-dismiss').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const promoCard = this.closest('.promo-received');
+                
+                // Animation de suppression
+                promoCard.style.transform = 'translateX(-100%)';
+                promoCard.style.opacity = '0';
+                
+                setTimeout(() => {
+                    promoCard.style.display = 'none';
+                }, 300);
+            });
+        });
+
+        // Mise à jour des statistiques en temps réel (simulation)
+        setInterval(() => {
+            const precisionElement = document.querySelector('.stat-number');
+            const currentValue = parseInt(precisionElement.textContent);
+            const newValue = Math.max(85, Math.min(95, currentValue + Math.floor(Math.random() * 3) - 1));
+            precisionElement.textContent = newValue + '%';
+        }, 5000);
+    </script>
+
+
+</body>
+</html>

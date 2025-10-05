@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/listuser.css' %}">
+</head>
+<body>
+ <div class="container">
+        <div class="header">
+            <a href="{% url 'daschboard' %}"> <button type="submit" style="background-color:rgb(125, 228, 187); border-radius:6px">Daschboard</button></a> 
+            <h1>🧑‍💼 Liste des Utilisateurs</h1>
+            <p>Gestion des utilisateurs de la base de données</p>
+        </div>
+
+        <div class="stats">
+            <h2>Nombre total d'utilisateurs</h2>
+            <div class="stats-number" id="userCount">0</div>
+        </div>
+
+        <div id="loadingMessage" class="loading">
+            Chargement des utilisateurs...
+        </div>
+
+        <div class="users-grid" id="usersGrid">
+            <!-- Les utilisateurs seront chargés ici -->
+        </div>
+    </div>
+
+    <script>
+        // Simulation d'une base de données d'utilisateurs
+        const users = [
+            { nom: "Dupont", prenom: "Jean" },
+            { nom: "Martin", prenom: "Marie" },
+            { nom: "Bernard", prenom: "Pierre" },
+               
+        ];
+
+        function getInitials(nom, prenom) {
+            return (prenom.charAt(0) + nom.charAt(0)).toUpperCase();
+        }
+
+        function createUserCard(user) {
+            return `
+                <div class="user-card">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            ${getInitials(user.nom, user.prenom)}
+                        </div>
+                        <div class="user-name">${user.nom}</div>
+                        <div class="user-firstname">${user.prenom}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function displayUsers() {
+            const usersGrid = document.getElementById('usersGrid');
+            const loadingMessage = document.getElementById('loadingMessage');
+            const userCount = document.getElementById('userCount');
+
+            // Simulation d'un délai de chargement
+            setTimeout(() => {
+                loadingMessage.style.display = 'none';
+                
+                // Affichage du nombre d'utilisateurs
+                userCount.textContent = users.length;
+                
+                // Création des cartes utilisateurs
+                let usersHTML = '';
+                users.forEach(user => {
+                    usersHTML += createUserCard(user);
+                });
+                
+                usersGrid.innerHTML = usersHTML;
+                
+                // Animation d'apparition des cartes
+                const cards = document.querySelectorAll('.user-card');
+                cards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.5s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 100);
+                });
+            }, 1000);
+        }
+
+        // Chargement des utilisateurs au démarrage
+        document.addEventListener('DOMContentLoaded', displayUsers);
+    </script>
+
+</body>
+</html>

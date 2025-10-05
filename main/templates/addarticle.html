@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+     {% load static %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="{% static 'css/addarticle.css' %}">
+</head>
+<body>
+  <div class="admin-panel">
+    <header class="header">
+   <a href="{% url 'daschboard' %}"> <button type="submit">Daschboard</button></a> 
+      <h1>Admin Panel</h1>
+    </header>
+
+    <section class="add-product">
+      <h2>Add Product</h2>
+      <form>
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="" disabled selected>Select category</option>
+          <option value="category1">Parfumerie</option>
+          <option value="category2">Alimentations</option>
+          <option value="category3">Produits Fini</option>
+          <option value="category4">Layette</option>
+          <option value="category5">Savons de toilettes</option>
+          <option value="category6">Lait de toillettes</option>
+        </select>
+
+        <input type="text" aria-placeholder="prix" id="product-name" name="product-name" placeholder="Prix_produit" required />
+        <input type="file" id="product-name" name="product-name" placeholder="Product Name" required />
+
+        <button type="submit">Add</button>
+      </form>
+    </section>
+
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Product</th>
+          <th>Prix</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Category 1</td>
+          <td>Product A</td>
+          <td>20000fcfa</td>
+         <td>
+  <a href="{% url 'formmotif' %}" class="btn edit">✏️ Edit</a>
+</td>
+          <td><button class="btn delete">🗑️</button></td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

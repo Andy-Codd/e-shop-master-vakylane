@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/panierad.css' %}">
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'daschboard' %}"> <button type="submit" style="background-color:rgb(125, 228, 187); border-radius:6px">Daschboard</button></a> 
+        <div class="header">
+            <h1>🛒 Mon Panier</h1>
+            <p>Suivi de vos commandes en temps réel</p>
+        </div>
+
+        <div class="cart-grid">
+            <!-- Commande 1 -->
+            <div class="order-card">
+                <div class="floating-icon">📦</div>
+                <div class="order-header">
+                    <div class="order-id">#CMD-2024-001</div>
+                    <div class="status en-attente">En Attente</div>
+                </div>
+                
+                <div class="customer-info">
+                    <div class="customer-name">
+                        <div class="customer-icon">👤</div>
+                        Marie Dubois
+                    </div>
+                </div>
+
+                <div class="order-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Date de commande</div>
+                        <div class="detail-value date">25 Juil 2025</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Montant total</div>
+                        <div class="detail-value price">89000 fcfa</div>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <div class="items-title">🛍 Articles commandés</div>
+                    <div class="item">
+                        <span class="item-name">iPhone 15 Pro</span>
+                        <span class="item-price">189000f</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">AirPods Pro</span>
+                        <span class="item-price">279000 fcfa</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">Frais de livraison</span>
+                        <span class="item-price">90999 fcfa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commande 2 -->
+            <div class="order-card">
+                <div class="floating-icon">✅</div>
+                <div class="order-header">
+                    <div class="order-id">#CMD-2024-002</div>
+                    <div class="status livre">Livré</div>
+                </div>
+                
+                <div class="customer-info">
+                    <div class="customer-name">
+                        <div class="customer-icon">👤</div>
+                        Jean Martin
+                    </div>
+                </div>
+
+                <div class="order-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Date de commande</div>
+                        <div class="detail-value date">23 Juil 2025</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Montant total</div>
+                        <div class="detail-value price">156990 fcfa</div>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <div class="items-title">🛍 Articles commandés</div>
+                    <div class="item">
+                        <span class="item-name">MacBook Air M3</span>
+                        <span class="item-price">1 19900 fcfa</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">Magic Mouse</span>
+                        <span class="item-price">85000 f</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">Livraison express</span>
+                        <span class="item-price">15599 f</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commande 3 -->
+            <div class="order-card">
+                <div class="floating-icon">⏳</div>
+                <div class="order-header">
+                    <div class="order-id">#CMD-2024-003</div>
+                    <div class="status en-attente">En Attente</div>
+                </div>
+                
+                <div class="customer-info">
+                    <div class="customer-name">
+                        <div class="customer-icon">👤</div>
+                        Sophie Leclerc
+                    </div>
+                </div>
+
+                <div class="order-details">
+                    <div class="detail-item">
+                        <div class="detail-label">Date de commande</div>
+                        <div class="detail-value date">26 Juil 2025</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Montant total</div>
+                        <div class="detail-value price">45530 f</div>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <div class="items-title">🛍 Articles commandés</div>
+                    <div class="item">
+                        <span class="item-name">Casque Bluetooth</span>
+                        <span class="item-price">89999 fcfa</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">Chargeur sans fil</span>
+                        <span class="item-price">29999 f</span>
+                    </div>
+                    <div class="item">
+                        <span class="item-name">Livraison standard</span>
+                        <span class="item-price">4099 fcfa</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Résumé total -->
+            <div class="summary-card">
+                <h2 class="summary-title">💰 Total des commandes</h2>
+                <div class="total-amount">291770 fcfa</div>
+                <p style="color: #636e72; margin-top: 15px; font-size: 1.1rem;">
+                    3 commandes • 2 en attente • 1 livrée
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animation d'entrée pour les cartes
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.order-card, .summary-card');
+            
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+        });
+
+        // Effet de hover sur les statuts
+        document.querySelectorAll('.status').forEach(status => {
+            status.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+            });
+            
+            status.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+</body>
+</html>

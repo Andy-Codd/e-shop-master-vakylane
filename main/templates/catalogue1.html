@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/catalogue1.css' %}">
+</head>
+<body>
+ <!-- Navbar -->
+   <header class="header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <span class="alert-text">Shop</span>
+                <span class="promo-text">Wise</span>
+                <span class="tag-icon">🏷</span>
+            </div>
+
+            <!-- Icônes du header -->
+            <div class="header-icons">
+                <a href="{% url 'historique' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🛒</div>
+                    <span>Paniers</span>
+                </a>
+                <a href="{% url 'ia' %}" class="header-icon">
+                    <div class="icon-container icon-top">⭐</div>
+                     <span>IA&&Promo</span>
+                </a>
+                <a href="p.recommander" class="header-icon">
+                    <div class="icon-container icon-boutiques">🏪</div>
+                    <span>Recommander</span>
+                </a>
+                
+            </div>
+        </div>
+    </header>
+    <!-- Contenu principal -->
+    <div class="container">
+        <h1 class="page-title">Collections</h1>
+        
+        <div class="products-grid">
+            <!-- Produit 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Premium Quality</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star empty">★</span>
+                    <span class="star empty">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="product-price">12000fcfa</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                        Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Woo Logo</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="product-price">35000fcfa</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                       Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Ninja Silhouette</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="product-price">35000fcfa</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                        Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Patient Ninja</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="product-price">35000f</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                       Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 5 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Woo Ninja</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star empty">★</span>
+                </div>
+                <div class="product-price">35000fcfa</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                       Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 6 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Happy Ninja</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="product-price">18000fcfa</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                       Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 7 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Woo Ninja</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="product-price">20000fcfa</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                       Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+
+            <!-- Produit 8 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <div class="product-placeholder">
+                        <i data-lucide="image"></i>
+                    </div>
+                </div>
+                <h3 class="product-title">Ninja Silhouette</h3>
+                <div class="product-rating">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="product-price">25000fcfa</div>
+                <div class="product-actions">
+                    <input type="number" class="quantity-input" value="1" min="1">
+                    <button class="add-to-cart-btn">
+                        <i data-lucide="shopping-cart"></i>
+                        Ajouter_au_panier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

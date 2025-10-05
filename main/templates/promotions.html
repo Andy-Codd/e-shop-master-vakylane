@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/promotions.css' %}">
+</head>
+<body>
+  <div class="floating-icons">
+    <!-- Icônes en arrière-plan -->
+    <i class="fas fa-shopping-cart"></i>
+    <i class="fas fa-box"></i>
+    <i class="fas fa-apple-alt"></i>
+    <i class="fas fa-bottle-water"></i>
+    <i class="fas fa-basket-shopping"></i>
+    <i class="fas fa-lemon"></i>
+    <i class="fas fa-mug-hot"></i>
+    <i class="fas fa-cookie-bite"></i>
+    <i class="fas fa-fish"></i>
+    <i class="fas fa-bread-slice"></i>
+  </div>
+
+  <div class="container">
+     <a href="{% url 'daschboard' %}"> <button type="submit" style="background-color:rgb(125, 228, 187); border-radius:6px">Daschboard</button></a> 
+    <h1>📣 Gérer les Promotions</h1>
+    
+    <div class="form-card">
+      <h2>Ajouter une promotion</h2>
+      <form>
+        <label for="produit">Produit</label>
+        <select id="produit" required>
+          <option>Choisir un produit</option>
+          <option>Lait Gloria</option>
+          <option>Savon Lux</option>
+        </select>
+
+        <label for="nom">Nom de la promotion</label>
+        <input type="text" id="nom" placeholder="Ex: Promo Lait -30%" required>
+
+        <label for="reduction">Pourcentage de réduction</label>
+        <input type="number" id="reduction" placeholder="Ex: 30" required><span class="pourcent">%</span>
+
+        <label for="debut">Date de début</label>
+        <input type="date" id="debut" required>
+
+        <label for="fin">Date de fin</label>
+        <input type="date" id="fin" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" placeholder="Description de la promotion..."></textarea>
+
+        <button type="submit">📤 Publier la promotion</button>
+      </form>
+    </div>
+
+    <div class="list-section">
+      <h2>Promotions en cours</h2>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Produit</th>
+              <th>Promo</th>
+              <th>Réduction</th>
+              <th>Période</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lait Gloria</td>
+              <td>Promo lait -30%</td>
+              <td>-30%</td>
+              <td>26/07 au 02/08</td>
+              <td>
+                 <button style="background-color:rgb(187, 47, 47); border-radius:6px"><i class="fas fa-edit edit-icon">Annuler</i></button>  
+
+              </td>
+            </tr>
+            <tr>
+              <td>Savon Lux</td>
+              <td>Offre Lux -20%</td>
+              <td>-20%</td>
+              <td>01/08 au 10/08</td>
+              <td>
+             <button style="background-color:rgb(187, 47, 47); border-radius:6px"><i class="fas fa-edit edit-icon">Annuler</i></button>  
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

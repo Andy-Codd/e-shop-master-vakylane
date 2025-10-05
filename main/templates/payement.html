@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+    {% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment Form</title>
+    <link rel="stylesheet" href="{% static 'css/payement.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+   <header class="header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <span class="alert-text">Shop</span>
+                <span class="promo-text">Wise</span>
+                <span class="tag-icon">🏷</span>
+            </div>
+
+            <!-- Icônes du header -->
+            <div class="header-icons">
+                <a href="{% url 'historique' %}" class="header-icon">
+                   <div class="icon-container icon-catalogue">🛒</div> 
+                    <span>Paniers</span>
+                </a>
+                <a href="#" class="header-icon">
+                    <div class="icon-container icon-top">⭐</div>
+                    <span>Top Produits</span>
+                </a>
+                <a href="#" class="header-icon">
+                    <div class="icon-container icon-boutiques">🏪</div>
+                    <span>Boutiques</span>
+                </a>
+                
+            </div>
+        </div>
+    </header> <br>
+  <div class="form-container">
+    <form class="payment-form">
+      <h2>Formulaire de Payement </h2>
+
+      <div class="section-title">Compte</div>
+      <div class="input-group dual">
+        <div class="input-field active">
+          <i class="fas fa-user"></i>
+          <input type="text" placeholder="nom">
+        </div>
+        <div class="input-field">
+          <i class="fas fa-user"></i>
+          <input type="text" placeholder="prenom">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <div class="input-field full">
+          <i class="fas fa-envelope"></i>
+          <input type="email" placeholder="Email Address">
+        </div>
+      </div>
+
+      <div class="section-title">Date anniversaire</div>
+      <div class="input-group triple">
+        <input type="text" placeholder="DD">
+        <input type="text" placeholder="MM">
+        <input type="text" placeholder="YYYY">
+      </div>
+
+      <div class="section-title">Genre</div>
+      <div class="input-group dual">
+        <button type="button" class="gender">Male</button>
+        <button type="button" class="gender active">Femelle</button>
+      </div>
+
+      <div class="section-title">Details Payment</div>
+      <div class="input-group dual">
+        <button type="button" class="payment-method active"><i class="fab fa-cc-visa"></i>Card Credit </button>
+        <button type="button" class="payment-method"><i class="fab fa-cc-paypal"></i> Paypal</button>
+      </div>
+      
+      <button class="pay-now">PAYER</button>
+    </form>
+  </div>
+</body>
+</html>

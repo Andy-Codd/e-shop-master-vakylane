@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+    {% load static %}
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Subcom</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{% static 'css/daschboard.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+</head>
+<body>
+  <div class="container">
+    <div class="sidebar">
+      <div class="logo"><i class="fas fa-lock"></i> ShopWise</div>
+      <a  class="active"><i class="fas fa-chart-line"></i> Dashboard</a>
+      <a href="{% url 'addarticle' %}"><i class="fas fa-tag"></i>Articles </a>
+      <a href="{% url 'promotions' %}"><i class="fas fa-boxes"></i> Promotions</a>
+      <a href="{% url 'listuser' %}"><i class="fas fa-users"></i> Users</a>
+      <a href="{% url 'panierad' %}"><i class="fas fa-star"></i> Paniers</a>
+      <a href="#" id="settingsBtn"><i class="fas fa-cog"></i> Settings</a>
+
+      <!-- Settings Panel -->
+      <div id="settingsPanel" class="settings-panel">
+        <span>Theme Color:</span>
+        <div class="theme-colors">
+          <div style="background:#04A67C" onclick="setAccent('#04A67C')"></div>
+          <div style="background:#007bff" onclick="setAccent('#007bff')"></div>
+          <div style="background:#6f42c1" onclick="setAccent('#6f42c1')"></div>
+          <div style="background:#dc3545" onclick="setAccent('#dc3545')"></div>
+        </div>
+        <button class="toggle-dark" onclick="toggleTheme()">Toggle Dark Mode</button>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="topbar">
+        <h1>Bienvenu, Admin!</h1>
+      </div>
+
+      <div class="cards">
+        <div class="card"><h3>Revenue</h3><p>245450 000fcfa</p></div>
+        <div class="card"><h3>Nombres Client</h3><p>684</p></div>
+         <div class="card"><h3>Nombres commande</h3><p >enattente et livrer(nombre)</p></div>
+          <!--ajouter si besoins-->
+      </div>
+
+      <div class="section">
+        <div class="chart">
+          <h3>Commandes sur 07jours</h3>
+          <canvas id="summaryChart"></canvas>
+        </div>
+        <div class="customers">
+          <h3>Produits les plus sollicites</h3>
+          <ul>
+            <li>beurres de cariter</li>
+            <li>les biscuits fourres </li>
+            <li>eau super-mont</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="orders">
+          <h3>Client Fidele(06)</h3>
+          <table>
+           
+            <tbody>
+             <td>Peterson Jack</td>
+             <td>Michel Datta</td>
+             <td>Jesiya responsive
+             </td>
+             <td>Peterson Jack</td>
+             <td>Michel Datta</td>
+             <td>Jesiya responsive
+             </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const settingsBtn = document.getElementById('settingsBtn');
+    const settingsPanel = document.getElementById('settingsPanel');
+
+    settingsBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      settingsPanel.classList.toggle('active');
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+    }
+
+    function setAccent(color) {
+      document.documentElement.style.setProperty('--accent', color);
+      // Update chart color too:
+      if (summaryChart) {
+        summaryChart.data.datasets[0].borderColor = color;
+        summaryChart.update();
+      }
+    }
+
+    // Chart.js
+    const ctx = document.getElementById('summaryChart').getContext('2d');
+    const summaryChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Sep 07', 'Sep 08', 'Sep 09', 'Sep 10', 'Sep 11', 'Sep 12', 'Sep 13'],
+        datasets: [
+          {
+            label: 'Orders',
+            data: [7000, 8000, 4000, 3000, 5000, 7500, 8500],
+            borderColor: getComputedStyle(document.documentElement).getPropertyValue('--accent'),
+            backgroundColor: 'transparent',
+            borderWidth: 2
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          y: { beginAtZero: true }
+        },
+        plugins: {
+          legend: {
+            display: false
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

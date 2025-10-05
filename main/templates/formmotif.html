@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/formmotif.css' %}">
+</head>
+<body>
+<div class="form-container">
+    <a href="{% url 'daschboard' %}"> <button type="submit">Daschboard</button></a> 
+        <h2 class="form-title">Modification du Produit</h2>
+        
+        <form id="modificationForm">
+            <div class="form-group">
+                <label for="nom" class="form-label">Nom</label>
+                <input type="text" id="nom" name="nom" class="form-input" placeholder="Entrez le nom du produit" required>
+            </div>
+
+            <div class="form-group">
+                <label for="categorie" class="form-label">Catégorie</label>
+                <select id="categorie" name="categorie" class="form-select" required>
+                     <option value="" disabled selected>Select category</option>
+          <option value="category1">Parfumerie</option>
+          <option value="category2">Alimentations</option>
+          <option value="category3">Produits Fini</option>
+          <option value="category4">Layette</option>
+          <option value="category5">Savons de toilettes</option>
+          <option value="category6">Lait de toillettes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="produit" class="form-label">Produit</label>
+                <input type="text" id="produit" name="produit" class="form-input" placeholder="Description du produit" required>
+            </div>
+
+            <div class="form-group">
+                <label for="prix" class="form-label">Prix</label>
+                <div class="price-container">
+                    <input type="number" id="prix" name="prix" class="form-input" placeholder="0.00" step="0.01" min="0" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-modifier">Modifier</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('modificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                nom: document.getElementById('nom').value,
+                categorie: document.getElementById('categorie').value,
+                produit: document.getElementById('produit').value,
+                prix: document.getElementById('prix').value
+            };
+
+            // Animation du bouton
+            const btn = document.querySelector('.btn-modifier');
+            btn.style.background = 'linear-gradient(135deg, #28a745 0%, #20c997 100%)';
+            btn.textContent = 'Modifié ✓';
+            
+            setTimeout(() => {
+                btn.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+                btn.textContent = 'Modifier';
+            }, 2000);
+
+            console.log('Données du formulaire:', formData);
+            alert('Produit modifié avec succès !');
+        });
+
+        // Animation des champs au focus
+        const inputs = document.querySelectorAll('.form-input, .form-select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+
+
+</body>
+</html>

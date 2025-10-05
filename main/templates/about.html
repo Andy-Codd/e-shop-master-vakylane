@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+</head>
+<body>
+   <!-- Section Hero -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>À Propos de ShopWise</h1>
+                <p>Votre supermarché de confiance depuis plus de 20 ans, au service de la communauté avec des produits frais et de qualité.</p>
+                <a href="#contact" class="cta-button">Découvrir nos services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contenu Principal -->
+    <section class="about-content">
+        <div class="container">
+            <h2 class="section-title">Notre Histoire</h2>
+            <p class="section-subtitle">
+                Depuis notre création, nous nous engageons à offrir à nos clients une expérience d'achat exceptionnelle avec des produits de qualité supérieure et un service client incomparable.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Large Sélection</h3>
+                    <p>Plus de 15 000 produits disponibles, des marques locales aux grandes enseignes, pour répondre à tous vos besoins quotidiens.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🥬</div>
+                    <h3>Produits Frais</h3>
+                    <p>Nos fruits et légumes sont sélectionnés chaque matin auprès de producteurs locaux pour garantir fraîcheur et qualité.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Livraison Rapide</h3>
+                    <p>Service de livraison à domicile en moins de 2h dans un rayon de 15km, pour votre confort et votre tranquillité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Statistiques -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">50K+</span>
+                    <span class="stat-label">Clients Satisfaits</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15K+</span>
+                    <span class="stat-label">Produits Disponibles</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">25</span>
+                    <span class="stat-label">Magasins</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Années d'Expérience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Valeurs -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="section-title">Nos Valeurs</h2>
+            <p class="section-subtitle">
+                Les principes qui guident notre action quotidienne pour mieux vous servir.
+            </p>
+
+            <div class="values-grid">
+                <div class="value-item">
+                    <div class="value-icon">⭐</div>
+                    <h4>Qualité</h4>
+                    <p>Nous sélectionnons rigoureusement nos produits pour vous offrir le meilleur de chaque catégorie.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🤝</div>
+                    <h4>Confiance</h4>
+                    <p>Relation de confiance durable avec nos clients basée sur la transparence et l'honnêteté.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">🌱</div>
+                    <h4>Durabilité</h4>
+                    <p>Engagement pour l'environnement avec des pratiques responsables et des produits éco-responsables.</p>
+                </div>
+                <div class="value-item">
+                    <div class="value-icon">❤</div>
+                    <h4>Communauté</h4>
+                    <p>Soutien actif de la communauté locale et partenariat avec les producteurs de la région.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Contact -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2>Rejoignez la Famille ShopWise</h2>
+            <p>Découvrez pourquoi des milliers de familles nous font confiance pour leurs courses quotidiennes.</p>
+            <a href="#" class="contact-button">Nous Contacter(+659730178)</a>
+        </div>
+    </section>
+
+    <script>
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observer tous les éléments avec animation
+        document.querySelectorAll('.feature-card, .stat-item, .value-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Animation des compteurs
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = counter.textContent.replace(/[\d,]+/, target.toLocaleString());
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = counter.textContent.replace(/[\d,]+/, Math.floor(current).toLocaleString());
+                    }
+                }, 20);
+            });
+        }
+
+        // Observer pour les statistiques
+        const statsObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+
+        // Smooth scrolling pour les liens d'ancrage
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+
+</body>
+</html>

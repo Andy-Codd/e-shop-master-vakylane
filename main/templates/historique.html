@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+ {% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Panier</title>
+    <link rel="stylesheet" href="{% static 'css/historique.css' %}">
+</head>
+<body>
+    </head>
+<body>
+ <!-- Navbar -->
+   <header class="header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <span class="alert-text">Shop</span>
+                <span class="promo-text">Wise</span>
+                <span class="tag-icon">🏷</span>
+            </div>
+
+            <!-- Icônes du header -->
+            <div class="header-icons">
+                <a href="{% url 'historique' %}" class="header-icon">
+                   <div class="icon-container icon-catalogue">🛒</div> 
+                    <span>Paniers</span>
+                </a>
+                <a href="{% url 'ia' %}" class="header-icon">
+                    <div class="icon-container icon-top">⭐</div>
+                    <span>Top Produits</span>
+                </a>
+                <a href="p.recommander" class="header-icon">
+                    <div class="icon-container icon-boutiques">🏪</div>
+                    <span>Boutiques</span>
+                </a>
+                
+            </div>
+        </div>
+    </header>
+  <div class="cart">
+    <h2>MON PANIER</h2>
+
+    <div class="item">
+       <span class="name">Nom_du_produit</span>
+       <span class="name">Prix</span>
+       <span class="name">quantite</span>
+       <span class="name">periode</span>
+    </div>
+
+    <div class="item">
+       <span class="name"> </span>
+       <span class="name"> </span>
+    </div>
+    TOTAL: <input type="text">
+
+    <div class="buttons">
+       <a href="{% url 'acceuil2' %}"><button class="continue">CONTINUER MES ACHATS</button></a>
+       <a href="payement"> <button class="checkout">FINALISER LA COMMANDE</button> </a>
+    </div>
+  </div>
+</body>
+</html>

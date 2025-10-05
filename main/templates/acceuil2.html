@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/acceuil2.css' %}">
+</head>
+<body>
+  <!-- Barre colorée en haut -->
+    <div class="color-bar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <span class="alert-text">Shop</span>
+                <span class="promo-text">Wise</span>
+                <span class="tag-icon">🏷</span>
+            </div>
+
+            <!-- Icônes du header -->
+            <div class="header-icons">
+                <a href="{% url 'historique' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🛒</div>
+                    <span>Paniers</span>
+                </a>
+                <a href="{% url 'ia' %}" class="header-icon">
+                    <div class="icon-container icon-top">⭐</div>
+                     <span>IA&&Promo</span>
+                </a>
+                <a href="p.recommander" class="header-icon">
+                    <div class="icon-container icon-boutiques">🏪</div>
+                    <span>Recommander</span>
+                </a>
+                
+            </div>
+        </div>
+    </header>
+
+    <!-- Section principale avec recherche -->
+    <section class="main-section">
+        <div class="main-content">
+            <h1 class="main-title">
+                Plus de 10 000 catalogues, prospectus et bons plans parmi<br>
+                plus de 2 000 boutiques pour dépenser moins
+            </h1>
+
+            <!-- Barre de recherche -->
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Taper une marque ou choix e catalogue">
+                <button class="search-button">🔍</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="#">Accueil</a> > <span>Catalogues</span>
+    </div>
+
+    <!-- Section catalogues -->
+    <section class="catalogues-section">
+        <div class="catalogues-content">
+            <h2 class="section-title">Derniers catalogues en juillet 2025</h2>
+
+            <!-- Grille des catalogues -->
+            <div class="catalogues-grid">
+                <!-- Catalogue 1 - Kidiliz -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                        
+                        <div class="catalogue-title">Parfumerie</div>
+                       <a href="{% url 'catalogue1' %}"><button class="catalogue-button">Voir le catalogue</button></a> 
+                    </div>
+                </div>
+
+                <!-- Catalogue 2 - Kiabi -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                   
+                        <div class="catalogue-title">Alimentations</div>
+                        <button class="catalogue-button">Voir le catalogue</button>
+                    </div>
+                </div>
+
+                <!-- Catalogue 3 - Collection Pulls Homme -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                    
+                        <div class="catalogue-title">Produits Finis</div>
+                        <button class="catalogue-button">Voir le catalogue</button>
+                    </div>
+                </div>
+
+                <!-- Catalogue 4 - Lidl -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                       
+                        <div class="catalogue-title">Layettes</div>
+                        <button class="catalogue-button">Voir le catalogue</button>
+                    </div>
+                </div>
+
+                <!-- Catalogue 5 - Milanoo -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                        
+                        <div class="catalogue-title">Savons de toilettes</div>
+                        <button class="catalogue-button">Voir le catalogue</button>
+                    </div>
+                </div>
+
+                <!-- Catalogue 6 -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                        
+                        <div class="catalogue-title">Lait de toilettes</div>
+                        <button class="catalogue-button">Voir le catalogue</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

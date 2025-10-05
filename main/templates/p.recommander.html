@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Online Shopping</title>
+    <link rel="stylesheet" href="{% static 'css/p.recommander.css' %}">
+</head>
+<body>
+  <!-- Barre colorée en haut -->
+    <div class="color-bar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <span class="alert-text">Shop</span>
+                <span class="promo-text">Wise</span>
+                <span class="tag-icon">🏷</span>
+            </div>
+
+            <!-- Icônes du header -->
+            <div class="header-icons">
+                
+                <a href="{% url 'historique' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🛒</div>
+                    <span>Paniers</span>
+                </a>
+                <a href="{% url 'ia' %}" class="header-icon">
+                    <div class="icon-container icon-top">⭐</div>
+                     <span>IA&&Promo</span>
+                </a>
+                <a href="p.recommander" class="header-icon">
+                    <div class="icon-container icon-boutiques">🏪</div>
+                    <span>Recommander</span>
+                </a>
+                
+            </div>
+        </div>
+    </header>
+     <!-- Section catalogues -->
+    <section class="catalogues-section">
+        <div class="catalogues-content">
+             <a href="{% url 'acceuil2' %}"> <button type="submit">Acceuil</button></a>
+            <h2 class="section-title">Produits Recommande</h2>
+
+            <!-- Grille des catalogues -->
+            <div class="catalogues-grid">
+                <!-- Catalogue 1 - Kidiliz -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                        
+                        <div class="catalogue-title">nom_produit</div>
+                       <a href="{% url 'catalogue1' %}"><button class="catalogue-button">parfumerie(cathalogue)</button></a> 
+                    </div>
+                </div>
+
+                <!-- Catalogue 2 - Kiabi -->
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        Image automatique depuis BDD
+                    </div>
+                    <div class="catalogue-info">
+                   
+                        <div class="catalogue-title">nom_produit exp riz</div>
+                        <button class="catalogue-button">Alimentations(catalogue)</button>
+                    </div>
+                </div>
+
+                <!-- Catalogue 3 - Collection Pulls Homme -->
+               
+
+              
+
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

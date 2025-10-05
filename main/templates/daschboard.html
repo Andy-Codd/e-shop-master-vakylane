@@ -1,139 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
-    {% load static %}
+<html lang="fr">
+{% load static %}
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dashboard Subcom</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="{% static 'css/daschboard.css' %}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  
+    <meta charset="UTF-8">
+    <title>Dashboard Admin - ShopWise</title>
+    <link rel="stylesheet" href="{% static 'css/acceuil2.css' %}">
+    <style>
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .admin-title {
+            font-size: 32px;
+            color: #333;
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-link {
+            padding: 10px 20px;
+            background-color: white;
+            color: #666;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link:hover {
+            background-color: #90c695;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+        
+        .stat-card.orange { background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%); }
+        .stat-card.green { background: linear-gradient(135deg, #90c695 0%, #7bb87f 100%); }
+        .stat-card.blue { background: linear-gradient(135deg, #0071bc 0%, #00a8cc 100%); }
+        .stat-card.yellow { background: linear-gradient(135deg, #ffd200 0%, #f7931e 100%); }
+        
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th {
+            text-align: left;
+            padding: 12px;
+            background-color: #f5f5f5;
+            font-weight: 600;
+            color: #666;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-success { background-color: #90c695; color: white; }
+        .badge-warning { background-color: #ffd200; color: #333; }
+        .badge-danger { background-color: #ff6b35; color: white; }
+        .badge-info { background-color: #0071bc; color: white; }
+        
+        .alert-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .alert-warning {
+            background-color: #fff4e5;
+            border-left: 4px solid #ffd200;
+            color: #856404;
+        }
+        
+        .alert-icon {
+            font-size: 30px;
+        }
+        
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        
+        .product-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .product-stock {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .stock-low {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .admin-header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .admin-nav {
+                flex-wrap: wrap;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="container">
-    <div class="sidebar">
-      <div class="logo"><i class="fas fa-lock"></i> ShopWise</div>
-      <a  class="active"><i class="fas fa-chart-line"></i> Dashboard</a>
-      <a href="{% url 'addarticle' %}"><i class="fas fa-tag"></i>Articles </a>
-      <a href="{% url 'promotions' %}"><i class="fas fa-boxes"></i> Promotions</a>
-      <a href="{% url 'listuser' %}"><i class="fas fa-users"></i> Users</a>
-      <a href="{% url 'panierad' %}"><i class="fas fa-star"></i> Paniers</a>
-      <a href="#" id="settingsBtn"><i class="fas fa-cog"></i> Settings</a>
+    <!-- Barre colorée en haut -->
+    <div class="color-bar"></div>
 
-      <!-- Settings Panel -->
-      <div id="settingsPanel" class="settings-panel">
-        <span>Theme Color:</span>
-        <div class="theme-colors">
-          <div style="background:#04A67C" onclick="setAccent('#04A67C')"></div>
-          <div style="background:#007bff" onclick="setAccent('#007bff')"></div>
-          <div style="background:#6f42c1" onclick="setAccent('#6f42c1')"></div>
-          <div style="background:#dc3545" onclick="setAccent('#dc3545')"></div>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'acceuil2' %}" style="text-decoration: none;">
+                <div class="logo">
+                    <span class="alert-text">Shop</span>
+                    <span class="promo-text">Wise</span>
+                    <span class="tag-icon">🏷</span>
+                </div>
+            </a>
+
+            <div class="header-icons">
+                <a href="{% url 'daschboard' %}" class="header-icon">
+                    <div class="icon-container icon-deals">📊</div>
+                    <span>Dashboard</span>
+                </a>
+                <a href="{% url 'acceuil2' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🏠</div>
+                    <span>Site</span>
+                </a>
+            </div>
         </div>
-        <button class="toggle-dark" onclick="toggleTheme()">Toggle Dark Mode</button>
-      </div>
+    </header>
+
+    <div class="admin-container">
+        <!-- En-tête Admin -->
+        <div class="admin-header">
+            <h1 class="admin-title">📊 Dashboard Administrateur</h1>
+            <div class="admin-nav">
+                <a href="{% url 'addarticle' %}" class="nav-link">➕ Produits</a>
+                <a href="{% url 'promotions' %}" class="nav-link">🏷️ Promotions</a>
+                <a href="{% url 'listuser' %}" class="nav-link">👥 Utilisateurs</a>
+                <a href="{% url 'ia' %}" class="nav-link">🤖 IA</a>
+            </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-value">{{ nb_produits }}</div>
+                <div class="stat-label">Produits</div>
+            </div>
+
+            <div class="stat-card orange">
+                <div class="stat-icon">👥</div>
+                <div class="stat-value">{{ nb_clients }}</div>
+                <div class="stat-label">Clients</div>
+            </div>
+
+            <div class="stat-card green">
+                <div class="stat-icon">🛒</div>
+                <div class="stat-value">{{ nb_commandes }}</div>
+                <div class="stat-label">Commandes</div>
+            </div>
+
+            <div class="stat-card blue">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value">{{ revenus_total|floatformat:0 }}</div>
+                <div class="stat-label">Revenus (FCFA)</div>
+            </div>
+        </div>
+
+        <!-- Alertes -->
+        {% if commandes_attente > 0 %}
+        <div class="alert-box alert-warning">
+            <div class="alert-icon">⚠️</div>
+            <div>
+                <strong>{{ commandes_attente }} commande{{ commandes_attente|pluralize }} en attente</strong>
+                <p style="margin-top: 5px; font-size: 14px;">Des clients attendent la confirmation de leur commande</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Contenu principal -->
+        <div class="content-grid">
+            <!-- Dernières commandes -->
+            <div class="card">
+                <h2 class="card-title">
+                    🛒 Dernières commandes
+                </h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Client</th>
+                                <th>Date</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for commande in dernieres_commandes %}
+                            <tr>
+                                <td><strong>#{{ commande.id }}</strong></td>
+                                <td>{{ commande.client.utilisateur.username }}</td>
+                                <td>{{ commande.date|date:"d/m/Y H:i" }}</td>
+                                <td><strong>{{ commande.total }} FCFA</strong></td>
+                                <td>
+                                    {% if commande.statut == 'en_attente' %}
+                                        <span class="badge badge-warning">En attente</span>
+                                    {% elif commande.statut == 'confirmee' %}
+                                        <span class="badge badge-success">Confirmée</span>
+                                    {% else %}
+                                        <span class="badge badge-danger">Annulée</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #999; padding: 40px;">
+                                    Aucune commande pour le moment
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Produits en stock faible -->
+            <div class="card">
+                <h2 class="card-title">
+                    ⚠️ Stock faible
+                </h2>
+                
+                {% if produits_faible_stock %}
+                <div>
+                    {% for produit in produits_faible_stock %}
+                    <div class="product-item">
+                        <div>
+                            <div class="product-name">{{ produit.nom }}</div>
+                            <div class="product-stock stock-low">
+                                Stock: {{ produit.stock }} unité{{ produit.stock|pluralize }}
+                            </div>
+                        </div>
+                        <a href="{% url 'addarticle' %}" style="text-decoration: none;">
+                            <button class="catalogue-button" style="padding: 8px 15px; font-size: 13px;">
+                                Réapprovisionner
+                            </button>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div style="text-align: center; padding: 40px; color: #999;">
+                    <div style="font-size: 48px; margin-bottom: 10px;">✅</div>
+                    <p>Tous les produits ont un stock suffisant</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Graphique simple (peut être amélioré avec Chart.js) -->
+        <div class="card">
+            <h2 class="card-title">
+                📈 Aperçu rapide
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+                <div style="text-align: center; padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
+                    <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Taux de conversion</div>
+                    <div style="font-size: 28px; font-weight: bold; color: #90c695;">
+                        {% widthratio nb_commandes nb_clients 100 %}%
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
+                    <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Panier moyen</div>
+                    <div style="font-size: 28px; font-weight: bold; color: #0071bc;">
+                        {% if nb_commandes > 0 %}
+                            {% widthratio revenus_total nb_commandes 1 %} FCFA
+                        {% else %}
+                            0 FCFA
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding: 20px; background-color: #f9f9f9; border-radius: 8px;">
+                    <div style="font-size: 14px; color: #666; margin-bottom: 5px;">Produits actifs</div>
+                    <div style="font-size: 28px; font-weight: bold; color: #ff6b35;">
+                        {{ nb_produits }}
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="main">
-      <div class="topbar">
-        <h1>Bienvenu, Admin!</h1>
-      </div>
-
-      <div class="cards">
-        <div class="card"><h3>Revenue</h3><p>245450 000fcfa</p></div>
-        <div class="card"><h3>Nombres Client</h3><p>684</p></div>
-         <div class="card"><h3>Nombres commande</h3><p >enattente et livrer(nombre)</p></div>
-          <!--ajouter si besoins-->
-      </div>
-
-      <div class="section">
-        <div class="chart">
-          <h3>Commandes sur 07jours</h3>
-          <canvas id="summaryChart"></canvas>
+    <!-- Messages -->
+    {% if messages %}
+    <div style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+        {% for message in messages %}
+        <div style="background: {% if message.tags == 'success' %}#90c695{% elif message.tags == 'error' %}#ff6b35{% else %}#0071bc{% endif %}; 
+                    color: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 10px; 
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: slideIn 0.3s ease;">
+            {{ message }}
         </div>
-        <div class="customers">
-          <h3>Produits les plus sollicites</h3>
-          <ul>
-            <li>beurres de cariter</li>
-            <li>les biscuits fourres </li>
-            <li>eau super-mont</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="orders">
-          <h3>Client Fidele(06)</h3>
-          <table>
-           
-            <tbody>
-             <td>Peterson Jack</td>
-             <td>Michel Datta</td>
-             <td>Jesiya responsive
-             </td>
-             <td>Peterson Jack</td>
-             <td>Michel Datta</td>
-             <td>Jesiya responsive
-             </td>
-            </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+        {% endfor %}
     </div>
-  </div>
+    {% endif %}
 
-  <script>
-    const settingsBtn = document.getElementById('settingsBtn');
-    const settingsPanel = document.getElementById('settingsPanel');
-
-    settingsBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      settingsPanel.classList.toggle('active');
-    });
-
-    function toggleTheme() {
-      document.body.classList.toggle('dark');
-    }
-
-    function setAccent(color) {
-      document.documentElement.style.setProperty('--accent', color);
-      // Update chart color too:
-      if (summaryChart) {
-        summaryChart.data.datasets[0].borderColor = color;
-        summaryChart.update();
-      }
-    }
-
-    // Chart.js
-    const ctx = document.getElementById('summaryChart').getContext('2d');
-    const summaryChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: ['Sep 07', 'Sep 08', 'Sep 09', 'Sep 10', 'Sep 11', 'Sep 12', 'Sep 13'],
-        datasets: [
-          {
-            label: 'Orders',
-            data: [7000, 8000, 4000, 3000, 5000, 7500, 8500],
-            borderColor: getComputedStyle(document.documentElement).getPropertyValue('--accent'),
-            backgroundColor: 'transparent',
-            borderWidth: 2
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        scales: {
-          y: { beginAtZero: true }
-        },
-        plugins: {
-          legend: {
-            display: false
-          }
-        }
-      }
-    });
-  </script>
 </body>
 </html>

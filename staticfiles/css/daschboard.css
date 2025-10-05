@@ -1,0 +1,188 @@
+  :root {
+      --sidebar-bg: #111;
+      --accent: #04A67C;
+      --text-light: #eee;
+      --bg-main: #f0f2f5;
+      --card-bg: #fff;
+      --text-dark: #333;
+    }
+    body.dark {
+      --bg-main: #181A1F;
+      --card-bg: #242629;
+      --text-dark: #ccc;
+    }
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: var(--bg-main);
+      color: var(--text-dark);
+      transition: .3s;
+    }
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 240px;
+      background: var(--sidebar-bg);
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .sidebar .logo {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 30px;
+    }
+    .sidebar a {
+      color: #bbb;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .sidebar a.active,
+    .sidebar a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+    .sidebar a i {
+      width: 20px;
+      text-align: center;
+    }
+    .settings-panel {
+      display: none;
+      flex-direction: column;
+      margin-top: 20px;
+    }
+    .settings-panel.active {
+      display: flex;
+    }
+    .settings-panel span {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .theme-colors {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .theme-colors div {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid white;
+    }
+    .toggle-dark {
+      margin-top: 10px;
+      padding: 6px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.4em;
+    }
+    .topbar button {
+      margin-left: 8px;
+      padding: 8px 12px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1em;
+      color: var(--text-dark);
+    }
+    .card p {
+      font-size: 1.4em;
+      font-weight: bold;
+      margin: 0;
+    }
+    .section {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .chart, .orders, .customers {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 8px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .chart canvas {
+      height: 220px !important;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+    }
+    .status {
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 0.9em;
+      color: #fff;
+    }
+    .pending { background: orange; }
+    .shipped { background: green; }
+    .canceled { background: red; }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .sidebar a {
+        flex: 1;
+        justify-content: center;
+      }
+      .section {
+        flex-direction: column;
+      }
+    }

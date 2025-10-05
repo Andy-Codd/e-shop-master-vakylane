@@ -1,63 +1,489 @@
 <!DOCTYPE html>
 <html lang="fr">
- {% load static %}
+{% load static %}
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon Panier</title>
-    <link rel="stylesheet" href="{% static 'css/historique.css' %}">
+    <meta charset="UTF-8">
+    <title>Mes Commandes - ShopWise</title>
+    <link rel="stylesheet" href="{% static 'css/acceuil2.css' %}">
+    <style>
+        .historique-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .commande-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .commande-header {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 25px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .commande-info-item h4 {
+            font-size: 12px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            margin-bottom: 5px;
+        }
+        
+        .commande-info-item p {
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .commande-body {
+            padding: 30px;
+        }
+        
+        .statut-badge {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        .statut-en_attente {
+            background-color: #ffd200;
+            color: #333;
+        }
+        
+        .statut-confirmee {
+            background-color: #90c695;
+            color: white;
+        }
+        
+        .statut-annulee {
+            background-color: #ff6b35;
+            color: white;
+        }
+        
+        .produits-list {
+            margin: 20px 0;
+        }
+        
+        .produit-item {
+            display: flex;
+            gap: 20px;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .produit-item:last-child {
+            border-bottom: none;
+        }
+        
+        .produit-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+        
+        .produit-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .produit-details {
+            flex: 1;
+        }
+        
+        .produit-details h4 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .produit-details p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .produit-price {
+            text-align: right;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0071bc;
+        }
+        
+        .commande-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            margin-top: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        .total-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0071bc;
+        }
+        
+        .commande-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn-action {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-annuler {
+            background-color: #ff6b35;
+            color: white;
+        }
+        
+        .btn-annuler:hover {
+            background-color: #e55a2b;
+            transform: translateY(-2px);
+        }
+        
+        .btn-details {
+            background-color: #f5f5f5;
+            color: #666;
+        }
+        
+        .btn-details:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .empty-historique {
+            text-align: center;
+            padding: 80px 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .empty-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-historique h2 {
+            font-size: 28px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .empty-historique p {
+            font-size: 16px;
+            color: #999;
+            margin-bottom: 30px;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0071bc;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .commande-header {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .produit-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .produit-price {
+                text-align: center;
+            }
+            
+            .commande-total {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .commande-actions {
+                flex-direction: column;
+            }
+            
+            .btn-action {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-    </head>
-<body>
- <!-- Navbar -->
-   <header class="header">
-        <div class="header-content">
-            <!-- Logo -->
-            <div class="logo">
-                <span class="alert-text">Shop</span>
-                <span class="promo-text">Wise</span>
-                <span class="tag-icon">🏷</span>
-            </div>
+    <!-- Barre colorée en haut -->
+    <div class="color-bar"></div>
 
-            <!-- Icônes du header -->
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'acceuil2' %}" style="text-decoration: none;">
+                <div class="logo">
+                    <span class="alert-text">Shop</span>
+                    <span class="promo-text">Wise</span>
+                    <span class="tag-icon">🏷</span>
+                </div>
+            </a>
+
             <div class="header-icons">
+                <a href="{% url 'panier' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🛒</div>
+                    <span>Panier</span>
+                </a>
                 <a href="{% url 'historique' %}" class="header-icon">
-                   <div class="icon-container icon-catalogue">🛒</div> 
-                    <span>Paniers</span>
+                    <div class="icon-container icon-top">📦</div>
+                    <span>Commandes</span>
                 </a>
-                <a href="{% url 'ia' %}" class="header-icon">
-                    <div class="icon-container icon-top">⭐</div>
-                    <span>Top Produits</span>
+                <a href="{% url 'recommander' %}" class="header-icon">
+                    <div class="icon-container icon-boutiques">⭐</div>
+                    <span>Recommandations</span>
                 </a>
-                <a href="p.recommander" class="header-icon">
-                    <div class="icon-container icon-boutiques">🏪</div>
-                    <span>Boutiques</span>
-                </a>
-                
             </div>
         </div>
     </header>
-  <div class="cart">
-    <h2>MON PANIER</h2>
 
-    <div class="item">
-       <span class="name">Nom_du_produit</span>
-       <span class="name">Prix</span>
-       <span class="name">quantite</span>
-       <span class="name">periode</span>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'acceuil2' %}">Accueil</a> > <span>Mes Commandes</span>
     </div>
 
-    <div class="item">
-       <span class="name"> </span>
-       <span class="name"> </span>
-    </div>
-    TOTAL: <input type="text">
+    <div class="historique-container">
+        <h1 style="font-size: 32px; margin-bottom: 30px; color: #333;">
+            📦 Mes Commandes
+        </h1>
 
-    <div class="buttons">
-       <a href="{% url 'acceuil2' %}"><button class="continue">CONTINUER MES ACHATS</button></a>
-       <a href="payement"> <button class="checkout">FINALISER LA COMMANDE</button> </a>
+        {% if commandes %}
+        <!-- Statistiques -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-value">{{ commandes.count }}</div>
+                <div class="stat-label">Total commandes</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-value">{{ commandes|length|add:"-1"|default:"0" }}</div>
+                <div class="stat-label">En attente</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value">
+                    {% with confirmees=commandes|length %}{{ confirmees }}{% endwith %}
+                </div>
+                <div class="stat-label">Confirmées</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value">
+                    {% with total=0 %}
+                    {% for cmd in commandes %}
+                        {% if cmd.statut == 'confirmee' %}
+                            {{ total|add:cmd.total }}
+                        {% endif %}
+                    {% endfor %}
+                    {% endwith %}
+                </div>
+                <div class="stat-label">Total dépensé (FCFA)</div>
+            </div>
+        </div>
+
+        <!-- Liste des commandes -->
+        {% for commande in commandes %}
+        <div class="commande-card">
+            <!-- En-tête de la commande -->
+            <div class="commande-header">
+                <div class="commande-info-item">
+                    <h4>Numéro de commande</h4>
+                    <p>#{{ commande.id }}</p>
+                </div>
+                
+                <div class="commande-info-item">
+                    <h4>Date</h4>
+                    <p>{{ commande.date|date:"d/m/Y H:i" }}</p>
+                </div>
+                
+                <div class="commande-info-item">
+                    <h4>Statut</h4>
+                    <p>
+                        <span class="statut-badge statut-{{ commande.statut }}">
+                            {% if commande.statut == 'en_attente' %}
+                                ⏳ En attente
+                            {% elif commande.statut == 'confirmee' %}
+                                ✅ Confirmée
+                            {% else %}
+                                ❌ Annulée
+                            {% endif %}
+                        </span>
+                    </p>
+                </div>
+                
+                <div class="commande-info-item">
+                    <h4>Total</h4>
+                    <p>{{ commande.total }} FCFA</p>
+                </div>
+            </div>
+
+            <!-- Corps de la commande -->
+            <div class="commande-body">
+                <h3 style="font-size: 18px; margin-bottom: 15px; color: #333;">
+                    Articles commandés ({{ commande.lignes.count }})
+                </h3>
+
+                <div class="produits-list">
+                    {% for ligne in commande.lignes.all %}
+                    <div class="produit-item">
+                        <div class="produit-image">
+                            {% if ligne.produit.image %}
+                                <img src="{{ ligne.produit.image.url }}" alt="{{ ligne.produit.nom }}">
+                            {% else %}
+                                📦
+                            {% endif %}
+                        </div>
+
+                        <div class="produit-details">
+                            <h4>{{ ligne.produit.nom }}</h4>
+                            <p>Quantité: {{ ligne.quantite }}</p>
+                            <p>Prix unitaire: {{ ligne.prix_unitaire }} FCFA</p>
+                        </div>
+
+                        <div class="produit-price">
+                            {{ ligne.prix_unitaire|floatformat:0 }}× {{ ligne.quantite }}<br>
+                            <strong> FCFA</strong>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="commande-total">
+                    <span class="total-label">Total de la commande</span>
+                    <span class="total-amount">{{ commande.total }} FCFA</span>
+                </div>
+
+                <!-- Actions -->
+                <div class="commande-actions">
+                    {% if commande.statut == 'en_attente' %}
+                    <form method="POST" action="{% url 'annuler_commande' commande.id %}" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-action btn-annuler" 
+                                onclick="return confirm('Êtes-vous sûr de vouloir annuler cette commande ?')">
+                            ❌ Annuler la commande
+                        </button>
+                    </form>
+                    {% endif %}
+                    
+                    {% if commande.statut == 'en_attente' %}
+                    <a href="{% url 'payement' commande.id %}">
+                        <button class="btn-action" style="background-color: #90c695; color: white;">
+                            💳 Payer maintenant
+                        </button>
+                    </a>
+                    {% endif %}
+                </div>
+
+                <!-- Informations de paiement -->
+                {% if commande.paiement_set.first %}
+                <div style="margin-top: 20px; padding: 15px; background-color: #f9f9f9; border-radius: 8px;">
+                    <h4 style="font-size: 16px; margin-bottom: 10px; color: #333;">💳 Paiement</h4>
+                    <p style="font-size: 14px; color: #666;">
+                        Méthode: {{ commande.paiement_set.first.methode }}<br>
+                        Date: {{ commande.paiement_set.first.date|date:"d/m/Y H:i" }}<br>
+                        Montant: {{ commande.paiement_set.first.montant }} FCFA
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+        {% else %}
+        <!-- Historique vide -->
+        <div class="empty-historique">
+            <div class="empty-icon">📦</div>
+            <h2>Aucune commande</h2>
+            <p>Vous n'avez pas encore passé de commande</p>
+            <a href="{% url 'catalogue1' %}">
+                <button class="catalogue-button" style="max-width: 300px; margin: 0 auto;">
+                    🛍️ Découvrir nos produits
+                </button>
+            </a>
+        </div>
+        {% endif %}
     </div>
-  </div>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+        {% for message in messages %}
+        <div style="background: {% if message.tags == 'success' %}#90c695{% elif message.tags == 'error' %}#ff6b35{% else %}#0071bc{% endif %}; 
+                    color: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 10px; 
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: slideIn 0.3s ease;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
 </body>
 </html>

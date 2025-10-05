@@ -1,75 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="en">
 {% load static %}
 <head>
-    <meta charset="UTF-8">
-    <title>Online Shopping</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopWise – Online Shopping</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
+
 <body>
-    <div class="container">
-        <div class="hero-section">
-            <nav class="navbar">
-                <div class="logo"><b></b></div>
-                <ul class="nav-menu">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="{% url 'about' %}">Apropos</a></li>
-                 
-                </ul>
-            </nav>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">Shop<span class="highlight">Wise</span></div>
+    <ul class="nav-menu">
+      <li><a href="#home">Accueil</a></li>
+      <li><a href="{% url 'about' %}">À propos</a></li>
+      <li><a href="{% url 'login' %}" class="cta-nav">Faire mes achats</a></li>
+    </ul>
+  </header>
 
-            <div class="hero-content">
-                <div class="text-content">
-                    <h1>ShopWise<br><span class="highlight">SHOPPING</span></h1>
-                    <p>Une nouvelle façon de faire vos courses ! Découvrez notre supermarché intelligent !Commandez vos produits préférés en quelques clics.Promotions exclusives, et de plus le suivi de vos achats en Temps réel.Profitez d’une expérience d’achat intelligente avec nos recommandations IA
-.</p>
-                       <a href="{% url 'login' %}"><button class="cta-button"> Faire Mes Achats </button></a>
-                     <img src="{% static 'images/shopping.png' %}" alt="Shopping Image">
-                </div>
-                
-                <div class="illustration">
-                    <div>
-                          <img src="{% static 'images/shopping.png' %}" alt="Shopping Image">
-                          <img class="utf" src="{% static 'images/shop.png' %}" style="width: 85%;margin-right: 23px;margin-top: 42px;" alt="Shopping Image">
-                    
-                        </div>
-                    
-                    <div class="shop-container">
-                        <div class="shop-sign">SHOPPING ONLINE</div>
-                        <div class="shop-awning"></div>
-                        <div class="shop-front">
-                            <div class="shop-items">
-                                <div class="item"></div>
-                                <div class="item"></div>
-                                <div class="item"></div>
-                                <div class="item"></div>
-                                <div class="item"></div>
-                                <div class="item"></div>
-                            </div>
-                        </div>
-                        <div class="shopping-cart">
-                            <div class="cart-icon"></div>
-                        </div>
-                        <div class="person">
-                            <div class="person-head"></div>
-                            <div class="person-body"></div>
-                            <div class="person-legs">
-                                <div class="leg"></div>
-                                <div class="leg"></div>
-                            </div>
-                        </div>
-                    </div>
+  <!-- HERO -->
+  <section class="hero-section" id="home">
+    <div class="hero-content">
+      <!-- Text -->
+      <div class="text-content">
+        <h1>ShopWise<br><span class="highlight">Shopping Intelligent</span></h1>
+        <p>
+          Découvrez une nouvelle façon de faire vos courses ! Commandez vos produits préférés
+          en quelques clics, profitez de promotions exclusives et suivez vos achats en temps réel.
+          Grâce à notre IA, bénéficiez d’une expérience d’achat plus rapide et plus personnalisée.
+        </p>
+        <a href="{% url 'login' %}">
+          <button class="cta-button">Faire mes achats</button>
+        </a>
+      </div>
 
-                    <!-- Floating Elements -->
-                    <div class="floating-element heart"></div>
-                    <div class="floating-element location"></div>
-                    <div class="floating-element search"></div>
-                    <div class="floating-element notification"></div>
-                </div>
-            </div>
-        </div>
+      <!-- Illustration -->
+      <div class="illustration">
+        <img src="{% static 'images/shop.png' %}" alt="Shopping Image" class="main-img">
+        <div class="floating-element heart"></div>
+        <div class="floating-element location"></div>
+        <div class="floating-element search"></div>
+        <div class="floating-element notification"></div>
+      </div>
     </div>
+  </section>
 
+  <footer>
+    <p>© 2025 ShopWise. Tous droits réservés.</p>
+  </footer>
 </body>
 </html>

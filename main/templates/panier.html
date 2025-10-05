@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <title>Mon Panier - ShopWise</title>
+    <link rel="stylesheet" href="{% static 'css/acceuil2.css' %}">
+    <style>
+        .panier-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+        
+        .panier-items {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        .panier-summary {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .panier-item {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        
+        .panier-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 48px;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-details h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .item-details p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            font-size: 20px;
+            color: #0071bc;
+            font-weight: bold;
+        }
+        
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 15px;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #f5f5f5;
+            padding: 5px;
+            border-radius: 8px;
+        }
+        
+        .quantity-controls button {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background-color: #90c695;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-controls button:hover {
+            background-color: #7bb87f;
+            transform: scale(1.05);
+        }
+        
+        .quantity-controls span {
+            min-width: 40px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .btn-delete {
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-delete:hover {
+            background-color: #e55a2b;
+        }
+        
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 16px;
+        }
+        
+        .summary-line:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0071bc;
+            padding-top: 20px;
+            border-top: 2px solid #0071bc;
+            margin-top: 20px;
+        }
+        
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background-color: #90c695;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-checkout:hover {
+            background-color: #7bb87f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(144, 198, 149, 0.4);
+        }
+        
+        .btn-continue {
+            width: 100%;
+            padding: 12px;
+            background-color: white;
+            color: #90c695;
+            border: 2px solid #90c695;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        
+        .btn-continue:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 80px 20px;
+            color: #999;
+        }
+        
+        .empty-cart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart h2 {
+            font-size: 28px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .empty-cart p {
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .panier-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .panier-item {
+                grid-template-columns: 80px 1fr;
+                gap: 15px;
+            }
+            
+            .item-image {
+                width: 80px;
+                height: 80px;
+                font-size: 32px;
+            }
+            
+            .item-actions {
+                grid-column: 1 / -1;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            .panier-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Barre colorée en haut -->
+    <div class="color-bar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'acceuil2' %}" style="text-decoration: none;">
+                <div class="logo">
+                    <span class="alert-text">Shop</span>
+                    <span class="promo-text">Wise</span>
+                    <span class="tag-icon">🏷</span>
+                </div>
+            </a>
+
+            <div class="header-icons">
+                <a href="{% url 'panier' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🛒</div>
+                    <span>Panier</span>
+                </a>
+                <a href="{% url 'historique' %}" class="header-icon">
+                    <div class="icon-container icon-top">📦</div>
+                    <span>Commandes</span>
+                </a>
+                <a href="{% url 'recommander' %}" class="header-icon">
+                    <div class="icon-container icon-boutiques">⭐</div>
+                    <span>Recommandations</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'acceuil2' %}">Accueil</a> > <span>Mon Panier</span>
+    </div>
+
+    {% if lignes %}
+    <!-- Panier avec articles -->
+    <div class="panier-container">
+        <!-- Liste des articles -->
+        <div class="panier-items">
+            <h2 style="font-size: 24px; margin-bottom: 25px; color: #333;">
+                🛒 Mon Panier ({{ lignes.count }} article{{ lignes.count|pluralize }})
+            </h2>
+
+            {% for ligne in lignes %}
+            <div class="panier-item">
+                <div class="item-image">
+                    {% if ligne.produit.image %}
+                        <img src="{{ ligne.produit.image.url }}" alt="{{ ligne.produit.nom }}">
+                    {% else %}
+                        📦
+                    {% endif %}
+                </div>
+
+                <div class="item-details">
+                    <h3>{{ ligne.produit.nom }}</h3>
+                    <p>{{ ligne.produit.categorie.nom|default:"Sans catégorie" }}</p>
+                    <p class="item-price">{{ ligne.produit.prix }} FCFA × {{ ligne.quantite }}</p>
+                    <p style="font-weight: 600; color: #0071bc; font-size: 18px;">
+                        Total: {{ ligne.sous_total }} FCFA
+                    </p>
+                </div>
+
+                <div class="item-actions">
+                    <!-- Contrôles de quantité -->
+                    <div class="quantity-controls">
+                        <form method="POST" action="{% url 'modifier_ligne_panier' ligne.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="diminuer">
+                            <button type="submit">−</button>
+                        </form>
+                        
+                        <span>{{ ligne.quantite }}</span>
+                        
+                        <form method="POST" action="{% url 'modifier_ligne_panier' ligne.id %}" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="augmenter">
+                            <button type="submit">+</button>
+                        </form>
+                    </div>
+
+                    <!-- Bouton supprimer -->
+                    <form method="POST" action="{% url 'modifier_ligne_panier' ligne.id %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="supprimer">
+                        <button type="submit" class="btn-delete">
+                            🗑️ Supprimer
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Résumé de la commande -->
+        <div class="panier-summary">
+            <h2 style="font-size: 22px; margin-bottom: 20px; color: #333;">
+                📋 Résumé
+            </h2>
+
+            <div class="summary-line">
+                <span>Sous-total</span>
+                <span style="font-weight: 600;">{{ total }} FCFA</span>
+            </div>
+
+            <div class="summary-line">
+                <span>Livraison</span>
+                <span style="color: #90c695; font-weight: 600;">Gratuite</span>
+            </div>
+
+            <div class="summary-line summary-total">
+                <span>Total</span>
+                <span>{{ total }} FCFA</span>
+            </div>
+
+            <!-- Bouton Commander -->
+            <form method="POST" action="{% url 'passer_commande' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-checkout">
+                    ✅ Passer la commande
+                </button>
+            </form>
+
+            <a href="{% url 'catalogue1' %}" class="btn-continue">
+                ← Continuer mes achats
+            </a>
+
+            <!-- Informations supplémentaires -->
+            <div style="margin-top: 30px; padding: 15px; background-color: #f9f9f9; border-radius: 8px; font-size: 14px; color: #666;">
+                <p style="margin-bottom: 10px;">✓ Paiement sécurisé</p>
+                <p style="margin-bottom: 10px;">✓ Livraison rapide</p>
+                <p>✓ Retour gratuit sous 14 jours</p>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- Panier vide -->
+    <div class="panier-items" style="max-width: 800px; margin: 40px auto;">
+        <div class="empty-cart">
+            <div class="empty-cart-icon">🛒</div>
+            <h2>Votre panier est vide</h2>
+            <p>Découvrez nos produits et ajoutez vos articles favoris au panier</p>
+            <a href="{% url 'catalogue1' %}" class="btn-checkout" style="max-width: 300px; margin: 0 auto; display: block;">
+                🛍️ Découvrir nos produits
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Messages -->
+    {% if messages %}
+    <div style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+        {% for message in messages %}
+        <div style="background: {% if message.tags == 'success' %}#90c695{% elif message.tags == 'error' %}#ff6b35{% elif message.tags == 'warning' %}#ffd200{% else %}#0071bc{% endif %}; 
+                    color: {% if message.tags == 'warning' %}#333{% else %}white{% endif %}; 
+                    padding: 15px 20px; border-radius: 8px; margin-bottom: 10px; 
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: slideIn 0.3s ease;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</body>
+</html>

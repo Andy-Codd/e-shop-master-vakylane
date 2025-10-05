@@ -8,10 +8,11 @@ class Utilisateur(AbstractUser):
 
 class Client(models.Model):
     utilisateur = models.OneToOneField(Utilisateur, on_delete=models.CASCADE, primary_key=True)
-    # Add client-specific fields here if any
+    address = models.CharField(max_length=255, blank=True, null=True)
+    phone = models.CharField(max_length=20, blank=True, null=True)
 
     def __str__(self):
-        return self.utilisateur.username
+        return self.utilisateur.email
 
 class Categorie(models.Model):
     nom = models.CharField(max_length=100)
@@ -25,6 +26,7 @@ class Produit(models.Model):
     prix = models.DecimalField(max_digits=10, decimal_places=2)
     stock = models.IntegerField()
     categorie = models.ForeignKey(Categorie, on_delete=models.SET_NULL, null=True, blank=True)
+    image = models.ImageField(upload_to='produits/', blank=True, null=True)
 
     def est_disponible(self):
         return self.stock > 0

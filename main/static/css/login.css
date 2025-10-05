@@ -1,335 +1,100 @@
-    * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* ---------- Reset & Body ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction: column;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#f3f4f6,#f5f3ff);
+  overflow:hidden;
+}
 
-        body {
-            font-family: 'Arial', sans-serif;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(135deg, #f1f1f5 0%, #e0dee3 25%, #f2f0f5 50%, #e7def0 75%, #f6f2f7 100%);
-            position: relative;
-            overflow: hidden;
-        }
+/* ---------- Background ---------- */
+.geometric-bg{position:absolute;width:100%;height:100%;overflow:hidden;z-index:0}
+.particle,.triangle{position:absolute;opacity:.1;animation:float 20s infinite ease-in-out}
+.particle1{width:60px;height:60px;background:rgba(168,85,247,.6);top:15%;left:10%}
+.particle2{width:40px;height:40px;background:rgba(192,132,252,.5);top:70%;right:20%;animation-delay:7s}
+.particle3{width:80px;height:80px;background:rgba(232,121,249,.4);bottom:25%;left:25%;animation-delay:14s}
+.triangle1{
+  border-left:50px solid transparent;border-right:50px solid transparent;
+  border-bottom:86px solid rgba(168,85,247,.5);top:20%;right:15%;animation-delay:3s
+}
+.triangle2{
+  border-left:35px solid transparent;border-right:35px solid transparent;
+  border-bottom:60px solid rgba(192,132,252,.5);bottom:30%;right:30%;animation-delay:10s
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-30px)}
+}
 
-        /* Fond géométrique animé avec les nouvelles couleurs */
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 80%, rgba(168, 85, 247, 0.4) 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, rgba(192, 132, 252, 0.4) 0%, transparent 50%),
-                        radial-gradient(circle at 40% 40%, rgba(232, 121, 249, 0.3) 0%, transparent 50%);
-            animation: gradientShift 15s ease-in-out infinite;
-        }
+/* ---------- Card ---------- */
+.login-container{
+  width:380px;
+  background:rgba(255,255,255,.92);
+  border-radius:14px;
+  box-shadow:0 20px 40px rgba(168,85,247,.3),0 0 80px rgba(232,121,249,.2);
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  position:relative;z-index:10;
+  animation:slideIn .9s ease-out;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(50px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-        /* Particules flottantes violettes */
-        .geometric-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
+/* ---------- Tabs ---------- */
+.tabs{display:flex;background:#f1f5f9}
+.tab{
+  flex:1;padding:14px 10px;font-weight:600;border:none;cursor:pointer;
+  font-size:15px;background:transparent;transition:.3s;
+}
+.tab.active{
+  background:linear-gradient(135deg,#a855f7,#c084fc);
+  color:#fff;box-shadow:0 3px 10px rgba(168,85,247,.4)
+}
+.tab:not(.active):hover{background:#e2e8f0}
 
-        .particle {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.1;
-            animation: float 20s ease-in-out infinite;
-        }
+/* ---------- Form ---------- */
+.form-container{padding:35px 30px;background:#fff}
+.input-group{position:relative;margin-bottom:18px}
+.input-field{
+  width:100%;padding:14px 45px 14px 14px;border:none;border-radius:6px;
+  background:#f1f5f9;font-size:14px;transition:.3s
+}
+.input-field:focus{
+  outline:none;border:2px solid #a855f7;background:#fff;
+  box-shadow:0 0 15px rgba(168,85,247,.25)
+}
+.input-icon{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:#9ca3af;font-size:16px
+}
 
-        .particle1 {
-            width: 60px;
-            height: 60px;
-            background: rgba(168, 85, 247, 0.6);
-            top: 15%;
-            left: 10%;
-            animation-delay: 0s;
-        }
+/* ---------- Button ---------- */
+.login-btn{
+  width:100%;padding:14px;border:none;border-radius:6px;
+  background:linear-gradient(135deg,#a855f7,#c084fc,#e879f9);
+  color:#fff;font-weight:600;cursor:pointer;transition:.3s;
+  box-shadow:0 6px 20px rgba(168,85,247,.35)
+}
+.login-btn:hover{
+  background:linear-gradient(135deg,#9333ea,#a855f7,#c084fc);
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(168,85,247,.45)
+}
 
-        .particle2 {
-            width: 40px;
-            height: 40px;
-            background: rgba(192, 132, 252, 0.5);
-            top: 70%;
-            right: 20%;
-            animation-delay: 7s;
-        }
+/* ---------- Misc ---------- */
+.msg p{font-size:.85rem;margin-bottom:6px}
+.msg .error{color:#dc2626}
+.msg .success{color:#16a34a}
+copyright{
+  font-size:12px;color:rgba(255,255,255,.7);
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+}
 
-        .particle3 {
-            width: 80px;
-            height: 80px;
-            background: rgba(232, 121, 249, 0.4);
-            bottom: 25%;
-            left: 25%;
-            animation-delay: 14s;
-        }
-
-        .triangle {
-            position: absolute;
-            width: 0;
-            height: 0;
-            opacity: 0.1;
-            animation: triangleFloat 18s ease-in-out infinite;
-        }
-
-        .triangle1 {
-            border-left: 50px solid transparent;
-            border-right: 50px solid transparent;
-            border-bottom: 86px solid rgba(168, 85, 247, 0.6);
-            top: 20%;
-            right: 15%;
-            animation-delay: 3s;
-        }
-
-        .triangle2 {
-            border-left: 35px solid transparent;
-            border-right: 35px solid transparent;
-            border-bottom: 60px solid rgba(192, 132, 252, 0.5);
-            bottom: 30%;
-            right: 30%;
-            animation-delay: 10s;
-        }
-
-        @keyframes gradientShift {
-            0%, 100% { 
-                transform: translateX(0) translateY(0) scale(1);
-                opacity: 0.6;
-            }
-            33% { 
-                transform: translateX(30px) translateY(-20px) scale(1.1);
-                opacity: 0.8;
-            }
-            66% { 
-                transform: translateX(-20px) translateY(25px) scale(0.9);
-                opacity: 0.4;
-            }
-        }
-
-        @keyframes float {
-            0%, 100% { 
-                transform: translateY(0px) translateX(0px) scale(1);
-                opacity: 0.1;
-            }
-            33% { 
-                transform: translateY(-30px) translateX(20px) scale(1.2);
-                opacity: 0.3;
-            }
-            66% { 
-                transform: translateY(15px) translateX(-15px) scale(0.8);
-                opacity: 0.2;
-            }
-        }
-
-        @keyframes triangleFloat {
-            0%, 100% { 
-                transform: translateY(0px) rotate(0deg);
-                opacity: 0.1;
-            }
-            50% { 
-                transform: translateY(-40px) rotate(180deg);
-                opacity: 0.3;
-            }
-        }
-
-        .login-container {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            box-shadow: 0 20px 40px rgba(168, 85, 247, 0.3), 0 0 80px rgba(232, 121, 249, 0.2);
-            width: 400px;
-            overflow: hidden;
-            backdrop-filter: blur(15px);
-            position: relative;
-            z-index: 10;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .tabs {
-            display: flex;
-            background: rgba(248, 250, 252, 0.9);
-        }
-
-        .tab {
-            flex: 1;
-            padding: 15px;
-            text-align: center;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-            border: none;
-            background: none;
-            position: relative;
-        }
-
-        .tab.signin {
-            background: #e2e8f0;
-            color: #64748b;
-        }
-
-        .tab.signup {
-            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
-        }
-
-        .tab.reset {
-            background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.4);
-        }
-
-        .form-container {
-            padding: 40px 30px;
-            background: white;
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-            position: relative;
-        }
-
-        .input-field {
-            width: 100%;
-            padding: 15px 45px 15px 15px;
-            border: none;
-            background: #e2e8f0;
-            border-radius: 6px;
-            font-size: 14px;
-            color: #334155;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .input-field::placeholder {
-            color: #64748b;
-        }
-
-        .input-field:focus {
-            outline: none;
-            background: #f1f5f9;
-            border-color: #a855f7;
-            transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
-        }
-
-        .input-icon {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #64748b;
-            font-size: 16px;
-        }
-
-        .login-btn {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(135deg, #a855f7 0%, #c084fc 50%, #e879f9 100%);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 10px;
-            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.4);
-        }
-
-        .login-btn:hover {
-            background: linear-gradient(135deg, #9333ea 0%, #a855f7 50%, #c084fc 100%);
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(168, 85, 247, 0.5);
-        }
-
-        .login-btn:active {
-            transform: translateY(-1px);
-        }
-
-        .copyright {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 12px;
-            z-index: 10;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Effets de hover sur les onglets */
-        .tab:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(168, 85, 247, 0.3);
-        }
-
-        /* Animation au chargement */
-        .login-container {
-            animation: slideInUp 1s ease-out;
-        }
-
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(60px) scale(0.8);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        /* Animation shake pour les erreurs */
-        .shake-animation {
-            animation: shake 0.5s ease-in-out;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-10px); }
-            75% { transform: translateX(10px); }
-        }
-
-        /* Effet de brillance sur le bouton */
-        .login-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .login-btn:hover::before {
-            left: 100%;
-        }
-
-        /* Style amélioré pour les particules */
-        .particle {
-            filter: blur(1px);
-        }
-
-        .particle::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 120%;
-            height: 120%;
-            background: inherit;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            filter: blur(2px);
-            opacity: 0.5;
-        }
+/* ---------- Responsive ---------- */
+@media(max-width:480px){
+  .login-container{width:90%;padding:0}
+  .form-container{padding:25px 20px}
+}

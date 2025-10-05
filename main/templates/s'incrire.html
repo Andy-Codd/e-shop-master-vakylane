@@ -1,69 +1,74 @@
-
 <!DOCTYPE html>
 <html lang="en">
 {% load static %}
 <head>
     <meta charset="UTF-8">
-    <title>Online Shopping</title>
-    <link rel="stylesheet" href="{% static 'css/s\'inscrire.css' %}">
+    <title>ShopWise – S'inscrire</title>
+    <link rel="stylesheet" href="{% static 'css/inscription.css' %}">
 </head>
 <body>
-     <div class="bg-icons supermarket-icons">
-        <div class="floating-icon">🛒</div>
-        <div class="floating-icon">🥖</div>
-        <div class="floating-icon">🧺</div>
-        <div class="floating-icon">🏪</div>
-        <div class="floating-icon">🥕</div>
-        <div class="floating-icon">🛍</div>
-        <div class="floating-icon">🍎</div>
-        <div class="floating-icon">🥛</div>
-    </div>
 
-    <div class="signup-container">
-        <h1>Create Account</h1>
-        
-        <form>
-            <div class="form-group">
-                <div class="input-container">
-                    <span class="input-icon">👤</span>
-                    <input type="text" placeholder="Name" required>
-                </div>
-            </div>
+  <!-- Fond animé -->
+  <div class="geometric-bg">
+      <div class="particle particle1"></div>
+      <div class="particle particle2"></div>
+      <div class="particle particle3"></div>
+      <div class="triangle triangle1"></div>
+      <div class="triangle triangle2"></div>
+  </div>
 
-            <div class="form-group">
-                <div class="input-container">
-                    <span class="input-icon">✉</span>
-                    <input type="email" placeholder="Email" required>
-                </div>
-            </div>
+  <!-- Container -->
+  <div class="signup-container">
+      <h1>Créer un Compte</h1>
+      <p class="subtitle">Rejoignez ShopWise et profitez d’une meilleure expérience d’achat.</p>
+      
+      <form method="post">
+          {% csrf_token %}
+          <div class="form-group">
+              <div class="input-container">
+                  <span class="input-icon">👤</span>
+                  <input type="text" placeholder="Nom complet" name="name" required>
+              </div>
+          </div>
 
-            <div class="form-group">
-                <div class="input-container">
-                    <span class="input-icon">🔒</span>
-                    <input type="password" placeholder="Password" required>
-                </div>
-            </div>
+          <div class="form-group">
+              <div class="input-container">
+                  <span class="input-icon">✉</span>
+                  <input type="email" placeholder="Email" name="email" required>
+              </div>
+          </div>
 
-             <div class="form-group">
-                <div class="input-container">
-                    <span class="input-icon">🍎</span>
-                    <input type="tel" placeholder="telephone" required>
-                </div>
-            </div>
+          <div class="form-group">
+              <div class="input-container">
+                  <span class="input-icon">📞</span>
+                  <input type="tel" placeholder="Téléphone" name="phone" required>
+              </div>
+          </div>
 
-              <div class="form-group">
-                <div class="input-container">
-                    <span class="input-icon">🥕<</span>
-                    <input type="text" placeholder="quartier de residence" required>
-                </div>
-            </div>
-            <div class="button-group">
-                <button type="button" class="btn-secondary">Valider</button>
-               <a href="{% url 'home' %}"> <button type="button" class="btn-secondary">Retour</button> </a> 
-            </div>
-        </form>
-    </div>
- 
-    
+          <div class="form-group">
+              <div class="input-container">
+                  <span class="input-icon">🏡</span>
+                  <input type="text" placeholder="Quartier de résidence" name="address" required>
+              </div>
+          </div>
+
+          <div class="form-group">
+              <div class="input-container">
+                  <span class="input-icon">🔒</span>
+                  <input type="password" placeholder="Mot de passe" name="password" required>
+              </div>
+          </div>
+
+          <div class="button-group">
+              <button type="submit" class="btn-primary">S'inscrire</button>
+              <a href="{% url 'login' %}" class="btn-secondary">Se connecter</a>
+          </div>
+      </form>
+  </div>
+
+  <div class="copyright">
+      © 2025 ShopWise – Tous droits réservés.
+  </div>
+
 </body>
 </html>

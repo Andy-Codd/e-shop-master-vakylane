@@ -1,15 +1,319 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 {% load static %}
 <head>
     <meta charset="UTF-8">
-    <title>Online Shopping</title>
-    <link rel="stylesheet" href="{% static 'css/ia.css' %}">
+    <title>IA & Promotions - ShopWise</title>
+    <link rel="stylesheet" href="{% static 'css/acceuil2.css' %}">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .icon-container {
+            position: relative;
+        }
+        
+        .icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+        
+        .ai-icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .promo-icon {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff6b35;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .section-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .section-subtitle {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .chat-container {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+        
+        .ai-message {
+            background-color: white;
+            border-left: 4px solid #667eea;
+        }
+        
+        .user-message {
+            background-color: #667eea;
+            color: white;
+            margin-left: auto;
+        }
+        
+        .chat-input-container {
+            display: flex;
+            padding: 15px;
+            background-color: white;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        .send-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .promo-received {
+            background-color: #f9f9f9;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ddd;
+            transition: all 0.3s ease;
+        }
+        
+        .promo-received.new-promo {
+            border-left-color: #ff6b35;
+            background-color: #fff4e5;
+        }
+        
+        .promo-received.expired {
+            opacity: 0.6;
+        }
+        
+        .promo-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .promo-date {
+            font-size: 13px;
+            color: #999;
+        }
+        
+        .promo-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .promo-status.new {
+            background-color: #ff6b35;
+            color: white;
+        }
+        
+        .promo-status.read {
+            background-color: #e0e0e0;
+            color: #666;
+        }
+        
+        .promo-status.expired {
+            background-color: #999;
+            color: white;
+        }
+        
+        .promo-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .promo-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .promo-discount {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6b35;
+            margin: 15px 0;
+        }
+        
+        .promo-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .promo-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accept {
+            background-color: #90c695;
+            color: white;
+        }
+        
+        .btn-accept:hover {
+            background-color: #7bb87f;
+        }
+        
+        .btn-dismiss {
+            background-color: #e0e0e0;
+            color: #666;
+        }
+        
+        .btn-expired {
+            background-color: #ccc;
+            color: #999;
+            cursor: not-allowed;
+        }
+    </style>
 </head>
 <body>
-        <div class="container">
-             <a href="{% url 'acceuil2' %}"> <button type="submit">Acceuil</button></a>
+    <div class="color-bar"></div>
+
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'acceuil2' %}" style="text-decoration: none;">
+                <div class="logo">
+                    <span class="alert-text">Shop</span>
+                    <span class="promo-text">Wise</span>
+                    <span class="tag-icon">🏷</span>
+                </div>
+            </a>
+
+            <div class="header-icons">
+                <a href="{% url 'panier' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🛒</div>
+                    <span>Panier</span>
+                </a>
+                <a href="{% url 'historique' %}" class="header-icon">
+                    <div class="icon-container icon-top">📦</div>
+                    <span>Commandes</span>
+                </a>
+                <a href="{% url 'recommander' %}" class="header-icon">
+                    <div class="icon-container icon-boutiques">⭐</div>
+                    <span>Recommandations</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
         <!-- Section IA de Recommandation -->
         <div class="section">
             <div class="section-header">
@@ -29,7 +333,7 @@
                     <div class="stat-label">Précision</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">1,234</div>
+                    <div class="stat-number">{{ nb_recommandations|default:"0" }}</div>
                     <div class="stat-label">Recommandations</div>
                 </div>
                 <div class="stat-card">
@@ -38,109 +342,75 @@
                 </div>
             </div>
 
-            <div class="content-area">
-                <div class="chat-container">
-                    <div class="chat-messages" id="ai-messages">
-                        <div class="message ai-message">
-                            <strong>IA Assistant:</strong> Bonjour ! Je suis votre assistant IA pour les recommandations de produits. Comment puis-je vous aider aujourd'hui ?
-                        </div>
-                        <div class="message user-message">
-                            <strong>Vous:</strong> Je cherche un smartphone pour la photographie
-                        </div>
-                        <div class="message ai-message">
-                            <strong>IA Assistant:</strong> Excellente question ! Basé sur vos préférences photographiques, je recommande le iPhone 15 Pro Max ou le Google Pixel 8 Pro. Tous deux excellent en photographie computationnelle. Quel est votre budget approximatif ?
-                        </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="ai-messages">
+                    <div class="message ai-message">
+                        <strong>IA Assistant:</strong> Bonjour {{ user.first_name|default:user.username }} ! Je suis votre assistant IA pour les recommandations de produits. Comment puis-je vous aider aujourd'hui ?
                     </div>
-                    
-                    <div class="chat-input-container">
-                        <input type="text" class="chat-input" placeholder="Tapez votre message ici..." id="ai-input">
-                        <button class="send-btn" onclick="sendAIMessage()">Envoyer</button>
-                    </div>
+                </div>
+                
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" placeholder="Demandez-moi des recommandations..." id="ai-input">
+                    <button class="send-btn" onclick="sendAIMessage()">Envoyer</button>
                 </div>
             </div>
         </div>
 
-        <!-- Section Promotions Reçues -->
+        <!-- Section Promotions Actives -->
         <div class="section">
             <div class="section-header">
                 <div class="icon-container">
-                    <div class="icon promo-icon">📨</div>
-                    <div class="notification-badge pulse">5</div>
+                    <div class="icon promo-icon">🏷️</div>
+                    {% if promotions_actives %}
+                    <div class="notification-badge pulse">{{ promotions_actives.count }}</div>
+                    {% endif %}
                 </div>
                 <div>
-                    <h2 class="section-title">Promotions Reçues</h2>
-                    <p class="section-subtitle">Historique de vos offres personnalisées reçues</p>
+                    <h2 class="section-title">Promotions en cours</h2>
+                    <p class="section-subtitle">Profitez des meilleures offres du moment</p>
                 </div>
             </div>
 
             <div class="content-area">
-                <div class="promo-received new-promo">
-                    <div class="promo-header">
-                        <div class="promo-date">Aujourd'hui 14:32</div>
-                        <div class="promo-status new">NOUVEAU</div>
+                {% if promotions_actives %}
+                    {% for promo in promotions_actives %}
+                    <div class="promo-received new-promo">
+                        <div class="promo-header">
+                            <div class="promo-date">Jusqu'au {{ promo.date_fin|date:"d/m/Y" }}</div>
+                            <div class="promo-status new">ACTIF</div>
+                        </div>
+                        <div class="promo-title">{{ promo.produit.nom }}</div>
+                        <div class="promo-description">
+                            {{ promo.produit.description|truncatewords:15 }}
+                        </div>
+                        <div class="promo-discount">-{{ promo.taux_reduction|floatformat:0 }}%</div>
+                        <div style="font-size: 14px; color: #666; margin-bottom: 15px;">
+                            <span style="text-decoration: line-through;">{{ promo.produit.prix }} FCFA</span>
+                            →
+                            <strong style="color: #ff6b35;">
+                                {% widthratio promo.produit.prix 1 promo.taux_reduction as reduction %}
+                                {{ promo.produit.prix|add:reduction|floatformat:0 }} FCFA
+                            </strong>
+                        </div>
+                        <div class="promo-actions">
+                            <form method="POST" action="{% url 'ajouter_au_panier' promo.produit.id %}" style="display: inline;">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantite" value="1">
+                                <button type="submit" class="btn-accept">Ajouter au panier</button>
+                            </form>
+                            <a href="{% url 'catalogue1' %}?produit={{ promo.produit.id }}">
+                                <button class="btn-dismiss">Voir détails</button>
+                            </a>
+                        </div>
                     </div>
-                    <div class="promo-title">📱 iPhone 15 Pro - Offre Flash</div>
-                    <div class="promo-description">Suite à votre recherche de smartphone photo, voici une offre exclusive !</div>
-                    <div class="promo-discount">-300€ + AirPods offerts</div>
-                    <div class="promo-actions">
-                        <button class="btn-accept">Profiter</button>
-                        <button class="btn-dismiss">Ignorer</button>
+                    {% endfor %}
+                {% else %}
+                    <div style="text-align: center; padding: 60px 20px; color: #999;">
+                        <div style="font-size: 64px; margin-bottom: 15px;">🏷️</div>
+                        <h3 style="color: #666; margin-bottom: 10px;">Aucune promotion active</h3>
+                        <p>Revenez bientôt pour découvrir nos nouvelles offres !</p>
                     </div>
-                </div>
-
-                <div class="promo-received">
-                    <div class="promo-header">
-                        <div class="promo-date">Hier 09:15</div>
-                        <div class="promo-status read">LU</div>
-                    </div>
-                    <div class="promo-title">💻 MacBook Air M3 - Promo Étudiants</div>
-                    <div class="promo-description">Offre spéciale rentrée avec accessoires inclus</div>
-                    <div class="promo-discount">-200€ + Pack Office gratuit</div>
-                    <div class="promo-actions">
-                        <button class="btn-accept">Voir l'offre</button>
-                        <button class="btn-dismiss">Archiver</button>
-                    </div>
-                </div>
-
-                <div class="promo-received expired">
-                    <div class="promo-header">
-                        <div class="promo-date">25 Juillet 16:45</div>
-                        <div class="promo-status expired">EXPIRÉ</div>
-                    </div>
-                    <div class="promo-title">🎧 Sony WH-1000XM5 - Week-end Promo</div>
-                    <div class="promo-description">Casque à réduction de bruit premium en promotion limitée</div>
-                    <div class="promo-discount">-25% seulement ce week-end</div>
-                    <div class="promo-actions">
-                        <button class="btn-expired" disabled>Offre expirée</button>
-                    </div>
-                </div>
-
-                <div class="promo-received used">
-                    <div class="promo-header">
-                        <div class="promo-date">23 Juillet 11:20</div>
-                        <div class="promo-status used">UTILISÉ</div>
-                    </div>
-                    <div class="promo-title">📷 Canon EOS R6 Mark II - Promo Photo</div>
-                    <div class="promo-description">Offre exclusive sur l'appareil photo hybride professionnel</div>
-                    <div class="promo-discount">-400€ + Objectif 50mm offert</div>
-                    <div class="promo-actions">
-                        <button class="btn-used" disabled>✓ Commande passée</button>
-                    </div>
-                </div>
-
-                <div class="promo-received">
-                    <div class="promo-header">
-                        <div class="promo-date">22 Juillet 13:10</div>
-                        <div class="promo-status read">LU</div>
-                    </div>
-                    <div class="promo-title">🏠 Philips Hue - Pack Démarrage</div>
-                    <div class="promo-description">Éclairage connecté intelligent pour votre maison</div>
-                    <div class="promo-discount">-30% sur le pack de 3 ampoules</div>
-                    <div class="promo-actions">
-                        <button class="btn-accept">Ajouter au panier</button>
-                        <button class="btn-dismiss">Plus tard</button>
-                    </div>
-                </div>
+                {% endif %}
             </div>
         </div>
     </div>
@@ -152,10 +422,12 @@
             
             if (input.value.trim() === '') return;
             
+            const userText = input.value;
+            
             // Ajouter le message utilisateur
             const userMessage = document.createElement('div');
             userMessage.className = 'message user-message';
-            userMessage.innerHTML = <strong>Vous:</strong> ${input.value};
+            userMessage.innerHTML = `<strong>Vous:</strong> ${userText}`;
             messagesContainer.appendChild(userMessage);
             
             // Simuler une réponse de l'IA après un délai
@@ -163,19 +435,35 @@
                 const aiMessage = document.createElement('div');
                 aiMessage.className = 'message ai-message';
                 
-                const responses = [
-                    "Excellente question ! Laissez-moi analyser vos besoins et vous proposer les meilleures options disponibles.",
-                    "Basé sur votre profil et vos préférences, voici mes recommandations personnalisées pour vous.",
-                    "Je comprends vos critères. Voici une sélection de produits qui correspondent parfaitement à vos attentes.",
-                    "Merci pour ces précisions ! Cela m'aide à affiner mes recommandations pour vous offrir le meilleur choix.",
-                ];
+                // Réponses intelligentes basées sur les mots-clés
+                let response = '';
+                const lowerText = userText.toLowerCase();
                 
-                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
-                aiMessage.innerHTML = <strong>IA Assistant:</strong> ${randomResponse};
+                if (lowerText.includes('smartphone') || lowerText.includes('téléphone') || lowerText.includes('phone')) {
+                    response = "Pour un smartphone, je vous recommande de consulter notre catégorie Électronique. Nous avons d'excellents modèles avec de belles promotions !";
+                } else if (lowerText.includes('parfum') || lowerText.includes('cosmétique')) {
+                    response = "Notre rayon Parfumerie propose de nombreuses fragrances de qualité. Consultez nos produits en promotion pour les meilleures affaires !";
+                } else if (lowerText.includes('prix') || lowerText.includes('budget') || lowerText.includes('pas cher')) {
+                    response = "Je comprends votre souci du budget. Consultez notre page de promotions pour trouver les meilleures offres du moment avec des réductions allant jusqu'à 50% !";
+                } else if (lowerText.includes('recommand') || lowerText.includes('conseil')) {
+                    response = "Basé sur vos achats précédents, je vous recommande de visiter notre page de recommandations personnalisées. L'IA a sélectionné des produits parfaits pour vous !";
+                } else if (lowerText.includes('livraison')) {
+                    response = "Nous livrons partout au Cameroun sous 2-5 jours ouvrés. La livraison est gratuite pour toute commande !";
+                } else {
+                    const responses = [
+                        "Excellente question ! Je vous invite à consulter notre catalogue pour découvrir les produits qui correspondent à vos besoins.",
+                        "Basé sur votre profil, je peux vous proposer des produits personnalisés. Visitez la page Recommandations pour les découvrir !",
+                        "Je comprends vos critères. N'hésitez pas à filtrer par catégorie dans notre catalogue pour trouver exactement ce qu'il vous faut.",
+                        "Pour une expérience optimale, je vous suggère de consulter nos promotions en cours. Vous y trouverez d'excellentes affaires !"
+                    ];
+                    response = responses[Math.floor(Math.random() * responses.length)];
+                }
+                
+                aiMessage.innerHTML = `<strong>IA Assistant:</strong> ${response}`;
                 messagesContainer.appendChild(aiMessage);
                 
                 messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }, 1500);
+            }, 1000);
             
             input.value = '';
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
@@ -188,60 +476,21 @@
             }
         });
 
-        // Animation des promotions reçues
-        document.querySelectorAll('.promo-received').forEach(promo => {
-            promo.addEventListener('click', function() {
-                // Marquer comme lu si nouveau
-                if (this.classList.contains('new-promo')) {
-                    const status = this.querySelector('.promo-status');
-                    status.textContent = 'LU';
-                    status.className = 'promo-status read';
-                    this.classList.remove('new-promo');
-                }
-            });
-        });
-
-        // Gestion des boutons d'action
-        document.querySelectorAll('.btn-accept').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const promoCard = this.closest('.promo-received');
-                const promoTitle = promoCard.querySelector('.promo-title').textContent;
-                
-                // Animation de succès
-                this.style.background = '#28a745';
-                this.textContent = '✓ Ajouté !';
-                
-                setTimeout(() => {
-                    alert(Offre "${promoTitle}" ajoutée avec succès !);
-                }, 500);
-            });
-        });
-
-        document.querySelectorAll('.btn-dismiss').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const promoCard = this.closest('.promo-received');
-                
-                // Animation de suppression
-                promoCard.style.transform = 'translateX(-100%)';
-                promoCard.style.opacity = '0';
-                
-                setTimeout(() => {
-                    promoCard.style.display = 'none';
-                }, 300);
-            });
-        });
-
-        // Mise à jour des statistiques en temps réel (simulation)
-        setInterval(() => {
-            const precisionElement = document.querySelector('.stat-number');
-            const currentValue = parseInt(precisionElement.textContent);
-            const newValue = Math.max(85, Math.min(95, currentValue + Math.floor(Math.random() * 3) - 1));
-            precisionElement.textContent = newValue + '%';
-        }, 5000);
+        // Animation au scroll
+        const messages = document.getElementById('ai-messages');
+        messages.scrollTop = messages.scrollHeight;
     </script>
 
-
+    {% if messages %}
+    <div style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+        {% for message in messages %}
+        <div style="background: {% if message.tags == 'success' %}#90c695{% elif message.tags == 'error' %}#ff6b35{% else %}#0071bc{% endif %}; 
+                    color: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 10px; 
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: slideIn 0.3s ease;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 </body>
 </html>

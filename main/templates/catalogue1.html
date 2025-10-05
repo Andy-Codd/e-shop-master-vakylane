@@ -1,247 +1,447 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 {% load static %}
 <head>
     <meta charset="UTF-8">
-    <title>Online Shopping</title>
-    <link rel="stylesheet" href="{% static 'css/catalogue1.css' %}">
+    <title>Catalogue - ShopWise</title>
+    <link rel="stylesheet" href="{% static 'css/acceuil2.css' %}">
+    <style>
+        .filters-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .filters-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group label {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .filter-group select,
+        .filter-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        
+        .filter-group select:focus,
+        .filter-group input:focus {
+            border-color: #90c695;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-filter {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: #90c695;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #7bb87f;
+        }
+        
+        .btn-secondary {
+            background-color: #f5f5f5;
+            color: #666;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 6px;
+        }
+        
+        .results-count {
+            font-size: 16px;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            color: #0071bc;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .product-stock {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .product-stock.low {
+            color: #ff6b35;
+            font-weight: 600;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .quantity-selector button {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #90c695;
+            background-color: white;
+            color: #90c695;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .quantity-selector button:hover {
+            background-color: #90c695;
+            color: white;
+        }
+        
+        .quantity-selector input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            padding: 5px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .empty-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        
+        .empty-results h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #90c695;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .back-link:hover {
+            background-color: #7bb87f;
+        }
+    </style>
 </head>
 <body>
- <!-- Navbar -->
-   <header class="header">
-        <div class="header-content">
-            <!-- Logo -->
-            <div class="logo">
-                <span class="alert-text">Shop</span>
-                <span class="promo-text">Wise</span>
-                <span class="tag-icon">🏷</span>
-            </div>
+    <!-- Barre colorée en haut -->
+    <div class="color-bar"></div>
 
-            <!-- Icônes du header -->
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="{% url 'acceuil2' %}" style="text-decoration: none;">
+                <div class="logo">
+                    <span class="alert-text">Shop</span>
+                    <span class="promo-text">Wise</span>
+                    <span class="tag-icon">🏷</span>
+                </div>
+            </a>
+
             <div class="header-icons">
-                <a href="{% url 'historique' %}" class="header-icon">
+                <a href="{% url 'panier' %}" class="header-icon">
                     <div class="icon-container icon-catalogue">🛒</div>
-                    <span>Paniers</span>
+                    <span>Panier</span>
                 </a>
-                <a href="{% url 'ia' %}" class="header-icon">
-                    <div class="icon-container icon-top">⭐</div>
-                     <span>IA&&Promo</span>
+                <a href="{% url 'historique' %}" class="header-icon">
+                    <div class="icon-container icon-top">📦</div>
+                    <span>Commandes</span>
                 </a>
-                <a href="p.recommander" class="header-icon">
-                    <div class="icon-container icon-boutiques">🏪</div>
-                    <span>Recommander</span>
+                <a href="{% url 'recommander' %}" class="header-icon">
+                    <div class="icon-container icon-boutiques">⭐</div>
+                    <span>Recommandations</span>
                 </a>
-                
+                {% if user.is_staff %}
+                <a href="{% url 'daschboard' %}" class="header-icon">
+                    <div class="icon-container icon-deals">📊</div>
+                    <span>Admin</span>
+                </a>
+                {% endif %}
             </div>
         </div>
     </header>
-    <!-- Contenu principal -->
-    <div class="container">
-        <h1 class="page-title">Collections</h1>
-        
-        <div class="products-grid">
-            <!-- Produit 1 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Premium Quality</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star empty">★</span>
-                    <span class="star empty">★</span>
-                    <span class="star empty">★</span>
-                </div>
-                <div class="product-price">12000fcfa</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                        Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
 
-            <!-- Produit 2 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Woo Logo</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star empty">★</span>
-                </div>
-                <div class="product-price">35000fcfa</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                       Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produit 3 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Ninja Silhouette</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star empty">★</span>
-                </div>
-                <div class="product-price">35000fcfa</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                        Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produit 4 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Patient Ninja</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                </div>
-                <div class="product-price">35000f</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                       Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produit 5 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Woo Ninja</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star empty">★</span>
-                </div>
-                <div class="product-price">35000fcfa</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                       Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produit 6 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Happy Ninja</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                </div>
-                <div class="product-price">18000fcfa</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                       Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produit 7 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Woo Ninja</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                </div>
-                <div class="product-price">20000fcfa</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                       Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
-
-            <!-- Produit 8 -->
-            <div class="product-card">
-                <div class="product-image">
-                    <div class="product-placeholder">
-                        <i data-lucide="image"></i>
-                    </div>
-                </div>
-                <h3 class="product-title">Ninja Silhouette</h3>
-                <div class="product-rating">
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                    <span class="star">★</span>
-                </div>
-                <div class="product-price">25000fcfa</div>
-                <div class="product-actions">
-                    <input type="number" class="quantity-input" value="1" min="1">
-                    <button class="add-to-cart-btn">
-                        <i data-lucide="shopping-cart"></i>
-                        Ajouter_au_panier
-                    </button>
-                </div>
-            </div>
-        </div>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'acceuil2' %}">Accueil</a> > <span>Catalogue</span>
     </div>
 
+    <!-- Section Filtres -->
+    <section class="catalogues-section">
+        <div class="catalogues-content">
+            <h2 class="section-title">📦 Catalogue de produits</h2>
+
+            <!-- Formulaire de filtres -->
+            <form method="GET" action="{% url 'catalogue1' %}" class="filters-section">
+                <div class="filters-container">
+                    <!-- Recherche -->
+                    <div class="filter-group">
+                        <label for="search">Rechercher</label>
+                        <input type="text" 
+                               id="search" 
+                               name="q" 
+                               value="{{ query }}" 
+                               placeholder="Nom du produit...">
+                    </div>
+
+                    <!-- Catégorie -->
+                    <div class="filter-group">
+                        <label for="categorie">Catégorie</label>
+                        <select name="categorie" id="categorie">
+                            <option value="">Toutes les catégories</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat.id }}" {% if categorie_id == cat.id|stringformat:"s" %}selected{% endif %}>
+                                {{ cat.nom }} ({{ cat.produit_set.count }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Prix min -->
+                    <div class="filter-group">
+                        <label for="prix_min">Prix min (FCFA)</label>
+                        <input type="number" 
+                               id="prix_min" 
+                               name="prix_min" 
+                               value="{{ request.GET.prix_min }}" 
+                               placeholder="0">
+                    </div>
+
+                    <!-- Prix max -->
+                    <div class="filter-group">
+                        <label for="prix_max">Prix max (FCFA)</label>
+                        <input type="number" 
+                               id="prix_max" 
+                               name="prix_max" 
+                               value="{{ request.GET.prix_max }}" 
+                               placeholder="1000000">
+                    </div>
+
+                    <!-- Tri -->
+                    <div class="filter-group">
+                        <label for="tri">Trier par</label>
+                        <select name="tri" id="tri">
+                            <option value="">Par défaut</option>
+                            <option value="prix_asc" {% if request.GET.tri == 'prix_asc' %}selected{% endif %}>
+                                Prix croissant
+                            </option>
+                            <option value="prix_desc" {% if request.GET.tri == 'prix_desc' %}selected{% endif %}>
+                                Prix décroissant
+                            </option>
+                            <option value="nom" {% if request.GET.tri == 'nom' %}selected{% endif %}>
+                                Nom A-Z
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Boutons -->
+                    <div class="filter-group">
+                        <label>&nbsp;</label>
+                        <div class="filter-buttons">
+                            <button type="submit" class="btn-filter btn-primary">
+                                🔍 Filtrer
+                            </button>
+                            <a href="{% url 'catalogue1' %}" class="btn-filter btn-secondary">
+                                ↻ Réinitialiser
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Informations sur les résultats -->
+            <div class="results-info">
+                <div class="results-count">
+                    {{ produits.count }} produit{{ produits.count|pluralize }} trouvé{{ produits.count|pluralize }}
+                </div>
+                {% if query %}
+                <div style="color: #666; font-size: 14px;">
+                    Recherche pour : <strong>{{ query }}</strong>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Grille des produits -->
+            {% if produits %}
+            <div class="catalogues-grid">
+                {% for produit in produits %}
+                <div class="catalogue-card">
+                    <div class="catalogue-image">
+                        {% if produit.image %}
+                            <img src="{{ produit.image.url }}" alt="{{ produit.nom }}">
+                        {% else %}
+                            <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 48px;">
+                                📦
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="catalogue-info">
+                        <div class="catalogue-brand">
+                            {{ produit.categorie.nom|default:"Sans catégorie" }}
+                        </div>
+                        
+                        <div class="catalogue-title">
+                            {{ produit.nom }}
+                        </div>
+                        
+                        <div class="product-price">
+                            {{ produit.prix }} FCFA
+                        </div>
+                        
+                        <div class="product-stock {% if produit.stock < 10 %}low{% endif %}">
+                            {% if produit.stock > 0 %}
+                                {% if produit.stock < 10 %}
+                                    ⚠️ Plus que {{ produit.stock }} en stock !
+                                {% else %}
+                                    ✅ En stock ({{ produit.stock }} disponible{{ produit.stock|pluralize }})
+                                {% endif %}
+                            {% else %}
+                                ❌ Rupture de stock
+                            {% endif %}
+                        </div>
+
+                        {% if produit.stock > 0 %}
+                        <form method="POST" action="{% url 'ajouter_au_panier' produit.id %}">
+                            {% csrf_token %}
+                            
+                            <div class="quantity-selector">
+                                <button type="button" onclick="decrementQty(this)">−</button>
+                                <input type="number" 
+                                       name="quantite" 
+                                       value="1" 
+                                       min="1" 
+                                       max="{{ produit.stock }}" 
+                                       class="qty-input">
+                                <button type="button" onclick="incrementQty(this, {{ produit.stock }})">+</button>
+                            </div>
+                            
+                            <button type="submit" class="catalogue-button">
+                                🛒 Ajouter au panier
+                            </button>
+                        </form>
+                        {% else %}
+                        <button class="catalogue-button" disabled style="background-color: #ccc;">
+                            Rupture de stock
+                        </button>
+                        {% endif %}
+                        
+                        <!-- Description courte -->
+                        {% if produit.description %}
+                        <p style="font-size: 13px; color: #666; margin-top: 15px; text-align: left;">
+                            {{ produit.description|truncatewords:15 }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-results">
+                <h3>😔 Aucun produit trouvé</h3>
+                <p>Essayez de modifier vos critères de recherche</p>
+                <a href="{% url 'catalogue1' %}" class="back-link">
+                    Voir tous les produits
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+        {% for message in messages %}
+        <div style="background: {% if message.tags == 'success' %}#90c695{% elif message.tags == 'error' %}#ff6b35{% else %}#0071bc{% endif %}; 
+                    color: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 10px; 
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: slideIn 0.3s ease;">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <script>
+        function incrementQty(button, max) {
+            const input = button.previousElementSibling;
+            const current = parseInt(input.value);
+            if (current < max) {
+                input.value = current + 1;
+            }
+        }
+
+        function decrementQty(button) {
+            const input = button.nextElementSibling;
+            const current = parseInt(input.value);
+            if (current > 1) {
+                input.value = current - 1;
+            }
+        }
+
+        // Auto-submit sur changement de tri
+        document.getElementById('tri').addEventListener('change', function() {
+            this.form.submit();
+        });
+    </script>
 </body>
 </html>

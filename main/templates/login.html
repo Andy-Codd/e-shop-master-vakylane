@@ -1,155 +1,79 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 {% load static %}
 <head>
-    <meta charset="UTF-8">
-    <title>Online Shopping</title>
-    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Connexion | ShopWise</title>
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
 </head>
 <body>
-    <div class="bg-icons supermarket-icons">
-        <div class="floating-icon">🛒</div>
-        <div class="floating-icon">🥖</div>
-        <div class="floating-icon">🧺</div>
-        <div class="floating-icon">🏪</div>
-        <div class="floating-icon">🥕</div>
-        <div class="floating-icon">🛍</div>
-        <div class="floating-icon">🍎</div>
-        <div class="floating-icon">🥛</div>
-    </div>
+
+  <!-- Background -->
   <div class="geometric-bg">
-        <div class="particle particle1"></div>
-        <div class="particle particle2"></div>
-        <div class="particle particle3"></div>
-        <div class="triangle triangle1"></div>
-        <div class="triangle triangle2"></div>
+    <div class="particle particle1"></div>
+    <div class="particle particle2"></div>
+    <div class="particle particle3"></div>
+    <div class="triangle triangle1"></div>
+    <div class="triangle triangle2"></div>
+  </div>
+
+  <!-- LOGIN CARD -->
+  <div class="login-container">
+    <div class="tabs">
+      <a href="{% url 'home' %}" style="text-decoration: none; color: white; background-color: gray; padding: 10px 15px;"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l6 6m-6-6l6-6"/></svg></a>
+      <button class="tab active">Se connecter</button>
+      <a href="{% url 'inscription' %}">
+        <button class="tab">S’inscrire</button>
+      </a>
     </div>
 
-    <div class="login-container">
-        <div class="tabs">
-            <button class="tab signin">Se_Connecter </button>
-           <a href="{% url 'inscription' %}"><button class="tab signup">S'inscrire</button></a> 
-            
+    <form method="post" class="form-container">
+      {% csrf_token %}
+      {% if messages %}
+        <div class="msg">
+          {% for m in messages %}
+            <p class="{{ m.tags }}">{{ m }}</p>
+          {% endfor %}
         </div>
-        
-        <div class="form-container">
-            <div class="input-group">
-                <input type="text" class="input-field" placeholder="Username" id="username">
-                <span class="input-icon">👤</span>
-            </div>
-            
-            <div class="input-group">
-                <input type="password" class="input-field" placeholder="••••••••••" id="password">
-                <span class="input-icon">🔒</span>
-            </div>
-            
-            <button class="login-btn" onclick="handleLogin()">LOGIN</button>
-        </div>
-    </div>
-    
-    <div class="copyright">
-        Copyright © 2018 Your Brand Name, Inc
-    </div>
+      {% endif %}
 
-    <script>
-        // Attendre que le DOM soit chargé
-        document.addEventListener('DOMContentLoaded', function() {
-            
-            // Fonction de connexion simplifiée
-            function handleLogin() {
-                var username = document.getElementById('username').value;
-                var password = document.getElementById('password').value;
-                
-                if (username && password) {
-                    var btn = document.querySelector('.login-btn');
-                    btn.style.background = 'linear-gradient(135deg, #10b981 0%, #34d399 100%)';
-                    btn.textContent = 'CONNEXION...';
-                    
-                    setTimeout(function() {
-                        btn.textContent = '✓ CONNECTÉ';
-                        btn.style.background = 'linear-gradient(135deg, #059669 0%, #10b981 100%)';
-                        
-                        setTimeout(function() {
-                            btn.textContent = 'LOGIN';
-                            btn.style.background = 'linear-gradient(135deg, #a855f7 0%, #c084fc 50%, #e879f9 100%)';
-                        }, 2000);
-                    }, 1000);
-                } else {
-                    var container = document.querySelector('.login-container');
-                    container.classList.add('shake-animation');
-                    container.style.boxShadow = '0 20px 40px rgba(239, 68, 68, 0.4), 0 0 80px rgba(248, 113, 113, 0.3)';
-                    
-                    setTimeout(function() {
-                        container.classList.remove('shake-animation');
-                        container.style.boxShadow = '0 20px 40px rgba(168, 85, 247, 0.3), 0 0 80px rgba(232, 121, 249, 0.2)';
-                    }, 500);
-                }
-            }
+      <div class="input-group">
+        <input type="text" name="email" class="input-field" placeholder="Votre adresse e-mail" required>
+        <span class="input-icon">👤</span>
+      </div>
 
-            // Gestion des onglets
-            function setupTabs() {
-                var tabs = document.querySelectorAll('.tab');
-                for (var i = 0; i < tabs.length; i++) {
-                    tabs[i].addEventListener('click', function() {
-                        // Reset tous les onglets
-                        var allTabs = document.querySelectorAll('.tab');
-                        for (var j = 0; j < allTabs.length; j++) {
-                            allTabs[j].classList.remove('signin', 'signup', 'reset');
-                            allTabs[j].style.background = '#e2e8f0';
-                            allTabs[j].style.color = '#64748b';
-                            allTabs[j].style.boxShadow = 'none';
-                        }
-                        
-                        // Active l'onglet cliqué
-                        if (this.textContent === 'SIGN UP') {
-                            this.style.background = 'linear-gradient(135deg, #a855f7 0%, #c084fc 100%)';
-                            this.style.color = 'white';
-                            this.style.boxShadow = '0 4px 15px rgba(168, 85, 247, 0.4)';
-                            this.classList.add('signup');
-                        } else if (this.textContent === 'RESET') {
-                            this.style.background = 'linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%)';
-                            this.style.color = 'white';
-                            this.style.boxShadow = '0 4px 15px rgba(139, 92, 246, 0.4)';
-                            this.classList.add('reset');
-                        } else {
-                            this.style.background = '#e2e8f0';
-                            this.style.color = '#64748b';
-                            this.classList.add('signin');
-                        }
-                    });
-                }
-            }
+      <div class="input-group">
+        <input type="password" name="password" class="input-field" placeholder="Mot de passe" required>
+        <span class="input-icon">🔒</span>
+      </div>
 
-            // Effet focus sur les champs
-            function setupInputEffects() {
-                var inputs = document.querySelectorAll('.input-field');
-                for (var i = 0; i < inputs.length; i++) {
-                    inputs[i].addEventListener('focus', function() {
-                        this.parentElement.style.transform = 'scale(1.02)';
-                        this.parentElement.style.transition = 'transform 0.3s ease';
-                        this.style.borderColor = '#a855f7';
-                        this.style.boxShadow = '0 0 20px rgba(168, 85, 247, 0.2)';
-                    });
-                    
-                    inputs[i].addEventListener('blur', function() {
-                        this.parentElement.style.transform = 'scale(1)';
-                        this.style.borderColor = 'transparent';
-                        this.style.boxShadow = 'none';
-                    });
-                }
-            }
+      <button type="submit" class="login-btn">Connexion</button>
+    </form>
+  </div>
 
-            // Initialiser tout
-            setupTabs();
-            setupInputEffects();
-            
-            // Rendre la fonction handleLogin globale
-            window.handleLogin = handleLogin;
-        });
-    </script>
 
-   
+  <script>
+    document.addEventListener("DOMContentLoaded",()=>{
+      const inputs=document.querySelectorAll(".input-field");
+      inputs.forEach(inp=>{
+          inp.addEventListener("focus",()=>inp.parentElement.style.transform="scale(1.02)");
+          inp.addEventListener("blur",()=>inp.parentElement.style.transform="scale(1)");
+      });
+
+      // Exemple de shake sur erreur
+      const form=document.querySelector("form");
+      form.addEventListener("submit",(e)=>{
+          const user=form.querySelector("[name=username]").value.trim();
+          const pass=form.querySelector("[name=password]").value.trim();
+          if(!user || !pass){
+          e.preventDefault();
+          form.parentElement.classList.add("shake");
+          setTimeout(()=>form.parentElement.classList.remove("shake"),600);
+          }
+      });
+    });
+  </script>
 
 </body>
 </html>

@@ -1,0 +1,99 @@
+/* ---------- Reset & Body ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#f3f4f6,#f5f3ff);
+  overflow:hidden;
+}
+
+/* ---------- Background ---------- */
+.geometric-bg{position:absolute;width:100%;height:100%;overflow:hidden;z-index:0}
+.particle,.triangle{position:absolute;opacity:.1;animation:float 20s infinite ease-in-out}
+.particle1{width:60px;height:60px;background:rgba(168,85,247,.6);top:15%;left:10%}
+.particle2{width:40px;height:40px;background:rgba(192,132,252,.5);top:70%;right:20%;animation-delay:7s}
+.particle3{width:80px;height:80px;background:rgba(232,121,249,.4);bottom:25%;left:25%;animation-delay:14s}
+.triangle1{
+  border-left:50px solid transparent;border-right:50px solid transparent;
+  border-bottom:86px solid rgba(168,85,247,.5);top:20%;right:15%;animation-delay:3s
+}
+.triangle2{
+  border-left:35px solid transparent;border-right:35px solid transparent;
+  border-bottom:60px solid rgba(192,132,252,.5);bottom:30%;right:30%;animation-delay:10s
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-30px)}
+}
+
+/* ---------- Card ---------- */
+.login-container{
+  width:380px;
+  background:rgba(255,255,255,.92);
+  border-radius:14px;
+  box-shadow:0 20px 40px rgba(168,85,247,.3),0 0 80px rgba(232,121,249,.2);
+  overflow:hidden;
+  backdrop-filter:blur(12px);
+  position:relative;z-index:10;
+  animation:slideIn .9s ease-out;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(50px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;background:#f1f5f9}
+.tab{
+  flex:1;padding:14px 0;font-weight:600;border:none;cursor:pointer;
+  font-size:15px;background:transparent;transition:.3s
+}
+.tab.active{
+  background:linear-gradient(135deg,#a855f7,#c084fc);
+  color:#fff;box-shadow:0 3px 10px rgba(168,85,247,.4)
+}
+.tab:not(.active):hover{background:#e2e8f0}
+
+/* ---------- Form ---------- */
+.form-container{padding:35px 30px;background:#fff}
+.input-group{position:relative;margin-bottom:18px}
+.input-field{
+  width:100%;padding:14px 45px 14px 14px;border:none;border-radius:6px;
+  background:#f1f5f9;font-size:14px;transition:.3s
+}
+.input-field:focus{
+  outline:none;border:2px solid #a855f7;background:#fff;
+  box-shadow:0 0 15px rgba(168,85,247,.25)
+}
+.input-icon{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:#9ca3af;font-size:16px
+}
+
+/* ---------- Button ---------- */
+.login-btn{
+  width:100%;padding:14px;border:none;border-radius:6px;
+  background:linear-gradient(135deg,#a855f7,#c084fc,#e879f9);
+  color:#fff;font-weight:600;cursor:pointer;transition:.3s;
+  box-shadow:0 6px 20px rgba(168,85,247,.35)
+}
+.login-btn:hover{
+  background:linear-gradient(135deg,#9333ea,#a855f7,#c084fc);
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(168,85,247,.45)
+}
+
+/* ---------- Misc ---------- */
+.msg p{font-size:.85rem;margin-bottom:6px}
+.msg .error{color:#dc2626}
+.msg .success{color:#16a34a}
+copyright{
+  font-size:12px;color:rgba(255,255,255,.7);
+  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
+}
+
+/* ---------- Responsive ---------- */
+@media(max-width:480px){
+  .login-container{width:90%;padding:0}
+  .form-container{padding:25px 20px}
+}

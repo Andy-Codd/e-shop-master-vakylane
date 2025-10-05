@@ -1,86 +1,350 @@
 <!DOCTYPE html>
 <html lang="fr">
-    {% load static %}
+{% load static %}
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Payment Form</title>
-    <link rel="stylesheet" href="{% static 'css/payement.css' %}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <title>Paiement - ShopWise</title>
+    <link rel="stylesheet" href="{% static 'css/acceuil2.css' %}">
+    <style>
+        .payement-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .payement-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .payement-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .payement-header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .payement-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .payement-body {
+            padding: 40px;
+        }
+        
+        .commande-resume {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .resume-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 16px;
+        }
+        
+        .resume-line:last-child {
+            border-bottom: none;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 2px solid #0071bc;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0071bc;
+        }
+        
+        .methode-paiement {
+            margin-bottom: 40px;
+        }
+        
+        .methode-paiement h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .payment-option {
+            position: relative;
+        }
+        
+        .payment-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+        
+        .payment-option label {
+            display: block;
+            padding: 25px 20px;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option input[type="radio"]:checked + label {
+            border-color: #90c695;
+            background-color: #f0f8f1;
+        }
+        
+        .payment-option label:hover {
+            border-color: #90c695;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(144, 198, 149, 0.2);
+        }
+        
+        .payment-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .payment-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .btn-payer {
+            width: 100%;
+            padding: 18px;
+            background-color: #90c695;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn-payer:hover {
+            background-color: #7bb87f;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(144, 198, 149, 0.4);
+        }
+        
+        .btn-payer:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .securite-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .retour-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #0071bc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .retour-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .payement-body {
+                padding: 25px;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navbar -->
-   <header class="header">
+    <!-- Barre colorée en haut -->
+    <div class="color-bar"></div>
+
+    <!-- Header -->
+    <header class="header">
         <div class="header-content">
-            <!-- Logo -->
-            <div class="logo">
-                <span class="alert-text">Shop</span>
-                <span class="promo-text">Wise</span>
-                <span class="tag-icon">🏷</span>
-            </div>
+            <a href="{% url 'acceuil2' %}" style="text-decoration: none;">
+                <div class="logo">
+                    <span class="alert-text">Shop</span>
+                    <span class="promo-text">Wise</span>
+                    <span class="tag-icon">🏷</span>
+                </div>
+            </a>
 
-            <!-- Icônes du header -->
             <div class="header-icons">
+                <a href="{% url 'panier' %}" class="header-icon">
+                    <div class="icon-container icon-catalogue">🛒</div>
+                    <span>Panier</span>
+                </a>
                 <a href="{% url 'historique' %}" class="header-icon">
-                   <div class="icon-container icon-catalogue">🛒</div> 
-                    <span>Paniers</span>
+                    <div class="icon-container icon-top">📦</div>
+                    <span>Commandes</span>
                 </a>
-                <a href="#" class="header-icon">
-                    <div class="icon-container icon-top">⭐</div>
-                    <span>Top Produits</span>
-                </a>
-                <a href="#" class="header-icon">
-                    <div class="icon-container icon-boutiques">🏪</div>
-                    <span>Boutiques</span>
-                </a>
-                
             </div>
         </div>
-    </header> <br>
-  <div class="form-container">
-    <form class="payment-form">
-      <h2>Formulaire de Payement </h2>
+    </header>
 
-      <div class="section-title">Compte</div>
-      <div class="input-group dual">
-        <div class="input-field active">
-          <i class="fas fa-user"></i>
-          <input type="text" placeholder="nom">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="{% url 'acceuil2' %}">Accueil</a> > 
+        <a href="{% url 'historique' %}">Commandes</a> > 
+        <span>Paiement</span>
+    </div>
+
+    {% if commande %}
+    <div class="payement-container">
+        <div class="payement-card">
+            <!-- En-tête -->
+            <div class="payement-header">
+                <h1>💳 Paiement sécurisé</h1>
+                <p>Commande #{{ commande.id }}</p>
+            </div>
+
+            <!-- Corps -->
+            <div class="payement-body">
+                <!-- Résumé de la commande -->
+                <div class="commande-resume">
+                    <h3 style="font-size: 18px; margin-bottom: 15px; color: #333;">
+                        📋 Résumé de la commande
+                    </h3>
+                    
+                    {% for ligne in commande.lignes.all %}
+                    <div class="resume-line">
+                        <span>{{ ligne.produit.nom }} × {{ ligne.quantite }}</span>
+                        <span>{{ ligne.prix_unitaire|floatformat:0 }} FCFA</span>
+                    </div>
+                    {% endfor %}
+                    
+                    <div class="resume-line">
+                        <span>Total</span>
+                        <span>{{ commande.total }} FCFA</span>
+                    </div>
+                </div>
+
+                <!-- Méthodes de paiement -->
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="methode-paiement">
+                        <h3>💰 Choisissez votre méthode de paiement</h3>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-option">
+                                <input type="radio" id="orange_money" name="methode" value="Orange Money" required>
+                                <label for="orange_money">
+                                    <div class="payment-icon">📱</div>
+                                    <div class="payment-name">Orange Money</div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-option">
+                                <input type="radio" id="mtn_money" name="methode" value="MTN Mobile Money">
+                                <label for="mtn_money">
+                                    <div class="payment-icon">📲</div>
+                                    <div class="payment-name">MTN Mobile Money</div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-option">
+                                <input type="radio" id="carte" name="methode" value="Carte Bancaire">
+                                <label for="carte">
+                                    <div class="payment-icon">💳</div>
+                                    <div class="payment-name">Carte Bancaire</div>
+                                </label>
+                            </div>
+                            
+                            <div class="payment-option">
+                                <input type="radio" id="especes" name="methode" value="Espèces à la livraison">
+                                <label for="especes">
+                                    <div class="payment-icon">💵</div>
+                                    <div class="payment-name">Espèces à la livraison</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bouton de paiement -->
+                    <button type="submit" class="btn-payer">
+                        ✅ Confirmer et payer {{ commande.total }} FCFA
+                    </button>
+
+                    <!-- Informations de sécurité -->
+                    <div class="securite-info">
+                        🔒 Paiement 100% sécurisé et crypté
+                    </div>
+                </form>
+
+                <!-- Lien de retour -->
+                <a href="{% url 'historique' %}" class="retour-link">
+                    ← Retour à mes commandes
+                </a>
+            </div>
         </div>
-        <div class="input-field">
-          <i class="fas fa-user"></i>
-          <input type="text" placeholder="prenom">
+    </div>
+
+    {% else %}
+    <!-- Aucune commande -->
+    <div class="payement-container">
+        <div class="payement-card">
+            <div class="payement-body" style="text-align: center; padding: 60px 40px;">
+                <div style="font-size: 80px; margin-bottom: 20px;">💳</div>
+                <h2 style="font-size: 24px; color: #666; margin-bottom: 15px;">
+                    Aucune commande sélectionnée
+                </h2>
+                <p style="color: #999; margin-bottom: 30px;">
+                    Veuillez d'abord passer une commande
+                </p>
+                <a href="{% url 'catalogue1' %}">
+                    <button class="catalogue-button" style="max-width: 300px; margin: 0 auto;">
+                        🛍️ Voir les produits
+                    </button>
+                </a>
+            </div>
         </div>
-      </div>
+    </div>
+    {% endif %}
 
-      <div class="input-group">
-        <div class="input-field full">
-          <i class="fas fa-envelope"></i>
-          <input type="email" placeholder="Email Address">
+    <!-- Messages -->
+    {% if messages %}
+    <div style="position: fixed; top: 80px; right: 20px; z-index: 1000;">
+        {% for message in messages %}
+        <div style="background: {% if message.tags == 'success' %}#90c695{% elif message.tags == 'error' %}#ff6b35{% else %}#0071bc{% endif %}; 
+                    color: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 10px; 
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15); animation: slideIn 0.3s ease;">
+            {{ message }}
         </div>
-      </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
-      <div class="section-title">Date anniversaire</div>
-      <div class="input-group triple">
-        <input type="text" placeholder="DD">
-        <input type="text" placeholder="MM">
-        <input type="text" placeholder="YYYY">
-      </div>
-
-      <div class="section-title">Genre</div>
-      <div class="input-group dual">
-        <button type="button" class="gender">Male</button>
-        <button type="button" class="gender active">Femelle</button>
-      </div>
-
-      <div class="section-title">Details Payment</div>
-      <div class="input-group dual">
-        <button type="button" class="payment-method active"><i class="fab fa-cc-visa"></i>Card Credit </button>
-        <button type="button" class="payment-method"><i class="fab fa-cc-paypal"></i> Paypal</button>
-      </div>
-      
-      <button class="pay-now">PAYER</button>
-    </form>
-  </div>
 </body>
 </html>
